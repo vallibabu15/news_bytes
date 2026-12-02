@@ -9,12 +9,10 @@
 <meta property="og:image" content="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2mta9Iy8-4mBSEIR9zBP3rQegrCAOnmCWv8AIs8Y1a9MYgBWIzg7IcajCAH_wmEXmfsyglaEELRXheyQFqlm-PHMmDpppi-aDuNEgCYEK5Dc_kSmjoFgoIyUpD44Ke26C3LzVrt00pD9VC00P5I7wgf8jssacWWdE3xbu609hb5qpOGh3NlKjyCPyn7yg/s1844/106383.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
 
-<!-- అడ్మిన్ ఎడిటర్‌లోని ఫాంట్లు ఇక్కడ కూడా లోడ్ కావాలి -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;700;800&family=Gidugu&family=Hind+Guntur:wght@400;700&family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700;800;900&family=NTR&family=Ponnala&family=Ramabhadra&family=Suranna&family=Tenali+Ramakrishna&display=swap" rel="stylesheet">
 
-<!-- వేగంగా లోడ్ కోసం: ఫైర్‌బేస్ ఫైళ్లను ముందే తెప్పించడం -->
 <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
 <link rel="modulepreload" href="https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js">
@@ -44,6 +42,17 @@ OneSignalDeferred.push(async function(OneSignal) {
       serviceWorkerPath: "OneSignalSDKWorker.js",
       serviceWorkerParam: { scope: "/news_bytes/" }
     });
+    // ఫాలో స్థితిని నిజమైన సబ్స్క్రిప్షన్ తో ఎప్పుడూ సరిపోల్చడం
+    const sync = () => {
+      try {
+        const on = !!OneSignal.User.PushSubscription.optedIn;
+        window.isUserFollowing = on;
+        localStorage.setItem("news_following", on ? "true" : "false");
+        if (window.refreshBell) window.refreshBell();
+      } catch (e) {}
+    };
+    sync();
+    OneSignal.User.PushSubscription.addEventListener('change', sync);
   } catch(e) {}
 });
 </script>
@@ -115,7 +124,6 @@ html, body {
 .news-media.has-ticker .yt-target,
 .news-media.has-ticker iframe { height: calc(100% - 34px) !important; }
 
-/* కింద నీలి స్క్రోలింగ్ టిక్కర్: ప్రకాశవంతమైన అక్షరాలు కుడి నుంచి ఎడమకు నడుస్తాయి */
 .ticker {
   position: absolute; left: 0; right: 0; bottom: 0; height: 34px; z-index: 40;
   background: #1b2ee6;
@@ -130,7 +138,6 @@ html, body {
 }
 @keyframes ticker-run { from { transform: translateX(0); } to { transform: translateX(-100%); } }
 
-/* శీర్షిక: లావుగా, పెద్దగా, గాఢమైన చెర్రీ రెడ్ */
 .news-title {
   font-family: 'Noto Sans Telugu', 'Segoe UI', Roboto, Arial, sans-serif;
   font-size: 20px; color: #e2061e; font-weight: 900;
@@ -139,26 +146,22 @@ html, body {
   margin: 0 0 8px 0; line-height: 1.35; flex-shrink: 0;
 }
 
-/* వివరణ: ఎడిటర్‌లో రాసినట్టే పేరాగ్రాఫ్‌లు, రంగులు, సైజ్‌లు.
-   (-webkit-line-clamp తీసేశాం: అది బహుళ పేరాగ్రాఫ్‌లతో అక్షరాలు ఒకదానిపై ఒకటి పడేలా చేస్తోంది.
-    ఇప్పుడు ఎత్తు పరిమితి + కింద మసక ఫేడ్ ఉంటుంది) */
 .news-desc {
   font-family: 'Noto Sans Telugu', 'Segoe UI', Roboto, Arial, sans-serif;
   font-size: 15.5px; color: #333; line-height: 1.6; text-align: left; margin: 0;
   display: block; flex: 1 1 0; min-height: 0; overflow: hidden; position: relative;
   overflow-wrap: anywhere;
 }
-.news-desc p, .full-body p { margin: 0 0 8px 0; }
+/* ఏ పేరా కి ఆ పేరా: ఎడిటర్‌లో రాసినట్టే (పేరా బ్లాక్ గా, ఎడిటర్ లాగే జస్టిఫై) */
+.news-desc p, .full-body p { display: block; margin: 0 0 8px 0; text-align: justify; text-justify: inter-word; }
 .full-body p { margin-bottom: 14px; }
 .news-desc p:last-child, .full-body p:last-child { margin-bottom: 0; }
-/* ఎడిటర్‌లో ఎంచుకున్న ప్రతి రంగు గ్లాస్ ఫినిష్ తో (పై భాగం మెరుపు, కింద గాఢత) */
 @supports (color: color-mix(in srgb, red 50%, blue)) {
   .news-desc [style*="--c"], .full-body [style*="--c"] {
     background-image: linear-gradient(180deg, color-mix(in srgb, var(--c) 58%, #fff) 0%, var(--c) 42%, color-mix(in srgb, var(--c) 78%, #000) 100%);
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
   }
 }
-/* మామూలు (నలుపు) రంగు ఎంచుకున్న భాగం, పై రంగు గ్లాస్ ప్రభావాన్ని వారసత్వంగా తీసుకోకుండా */
 .news-desc span[style*="color"]:not([style*="--c"]), .full-body span[style*="color"]:not([style*="--c"]) {
   -webkit-text-fill-color: currentcolor;
 }
@@ -192,7 +195,7 @@ html, body {
 
 #full-view { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 99999; display: none; overflow-y: scroll !important; -webkit-overflow-scrolling: touch; padding: 16px; }
 .close-view { position: fixed; top: 15px; right: 15px; background: #ff0000; color: #fff; width: 44px; height: 44px; border-radius: 50%; border: none; font-size: 22px; z-index: 100000; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
-#toast { position: fixed; bottom: 85px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); color: #fff; padding: 9px 20px; border-radius: 20px; display: none; z-index: 3000; font-size: 13px; white-space: nowrap; }
+#toast { position: fixed; bottom: 85px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.88); color: #fff; padding: 9px 20px; border-radius: 20px; display: none; z-index: 3000; font-size: 13px; white-space: normal; max-width: 88%; text-align: center; line-height: 1.5; }
 #loader-box { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; color: #888; font-weight: bold; font-size: 14px; }
 .spinner { width: 32px; height: 32px; border: 3px solid #ddd; border-top: 3px solid #ff0000; border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 8px; }
 @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -242,7 +245,6 @@ const firebaseConfig = {
   appId: "1:26695955001:web:0c25b74d7a849f4a9d13e8"
 };
 const app = initializeApp(firebaseConfig);
-// ఒకసారి చూసిన వార్తలు ఫోన్‌లో సేవ్ అవుతాయి: నెట్ లేకపోయినా / స్లోగా ఉన్నా వెంటనే తెరుచుకుంటాయి
 let db;
 try {
   db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
@@ -293,12 +295,6 @@ function escapeHtml(str) {
   return String(str || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 
-// ============================================================
-// వివరణ శుభ్రం చేయడం: ఎడిటర్‌లో చేసిన ఫార్మాటింగ్ (పేరాగ్రాఫ్, రంగు, సైజ్, ఫాంట్, లావు)
-// మాత్రమే అనుమతిస్తాం. స్క్రిప్ట్‌లు, లింకులు, ఇతర ట్యాగ్‌లు తీసేస్తాం.
-// పాత వార్తల్లోని <b>/<strong> (పాత "నీలి B") ని: లావు + నీలి రంగు span గా మారుస్తాం,
-// కాబట్టి పాత వార్తలు అదే రూపంలో కనిపిస్తాయి, కొత్త రంగులు దానిపై ఓవర్‌రైడ్ కావు.
-// ============================================================
 const SAFE_FONTS = ['Noto Sans Telugu','Anek Telugu','Hind Guntur','Ramabhadra','Mandali','Ponnala','Suranna','NTR','Gidugu','Tenali Ramakrishna','Arial','Georgia'];
 
 function safeStyle(styleText) {
@@ -325,10 +321,43 @@ function safeStyle(styleText) {
   return out.join(';');
 }
 
+// ============================================================
+// వివరణ శుభ్రం చేయడం.
+// మార్పు: (1) <p> ట్యాగ్‌లు లేని పాత వార్తల్లో ప్రతి Enter లైన్ ఒక పేరాగా మారుతుంది.
+// (2) పేరాల బయట ఉన్న టెక్స్ట్ కూడా పేరాలోకి చేరుతుంది, కాబట్టి ఏ పేరా కి ఆ పేరా విడిగా వస్తుంది.
+// ============================================================
+// పేరా మధ్యలో 6+ స్పేస్‌ల పెద్ద ఖాళీ ఉంటే (ఉదా: "స్వాగతం.      న్యూస్ బైట్స్ కరప :") అక్కడ కొత్త పేరా మొదలవుతుంది
+function splitAtGaps(p) {
+  const walker = document.createTreeWalker(p, NodeFilter.SHOW_TEXT);
+  let n;
+  while ((n = walker.nextNode())) {
+    const m = /[ \u00a0]{6,}/.exec(n.nodeValue);
+    if (!m) continue;
+    const r0 = document.createRange();
+    r0.setStart(p, 0); r0.setEnd(n, m.index);
+    if (!r0.toString().trim()) { n.nodeValue = n.nodeValue.slice(m.index + m[0].length); continue; }
+    const tail = n.splitText(m.index + m[0].length);
+    n.nodeValue = n.nodeValue.slice(0, m.index);
+    const r = document.createRange();
+    r.setStartBefore(tail); r.setEndAfter(p.lastChild);
+    const frag = r.extractContents();
+    const np = p.cloneNode(false);
+    np.appendChild(frag);
+    if (!np.textContent.trim()) return;
+    p.after(np);
+    splitAtGaps(np);
+    return;
+  }
+}
+
 function sanitizeDesc(html) {
   const allowed = new Set(['BR', 'P', 'SPAN']);
+  let src = String(html || "").replace(/\u200B/g, "").replace(/\r\n?/g, "\n");
+  if (!/<(p|div|br|h[1-6]|li)[\s>\/]/i.test(src)) {
+    src = src.split(/\n+/).filter(l => l.trim()).map(l => '<p>' + l.trim() + '</p>').join('');
+  }
   const wrap = document.createElement('div');
-  wrap.innerHTML = String(html || "").replace(/\u200B/g, "");
+  wrap.innerHTML = src;
   (function clean(node) {
     [...node.childNodes].forEach(child => {
       if (child.nodeType !== 1) return;
@@ -357,7 +386,21 @@ function sanitizeDesc(html) {
       clean(child);
     });
   })(wrap);
-  return wrap.innerHTML;
+
+  // పేరాల బయట ఉన్న టెక్స్ట్/స్పాన్‌లను పేరాల్లోకి చేర్చడం
+  const out = document.createElement('div');
+  let cur = null;
+  [...wrap.childNodes].forEach(n => {
+    if (n.nodeType === 1 && n.tagName === 'P') { cur = null; out.appendChild(n); return; }
+    if (!cur) {
+      if (n.nodeType === 3 && !n.nodeValue.trim()) return;
+      cur = document.createElement('p');
+      out.appendChild(cur);
+    }
+    cur.appendChild(n);
+  });
+  [...out.querySelectorAll('p')].forEach(splitAtGaps);
+  return out.innerHTML;
 }
 
 const viewedSet = new Set(JSON.parse(sessionStorage.getItem("viewed_items") || "[]"));
@@ -373,15 +416,14 @@ function recordCurrentView() {
   const item = feedItems[currentIndex];
   if (item && item.type === 'news' && item.data.id) recordView(item.data.id);
 }
-function showToast(msg) {
+let toastTimer = null;
+function showToast(msg, ms) {
   const t = document.getElementById("toast");
   t.innerText = msg; t.style.display = "block";
-  setTimeout(() => t.style.display = "none", 2500);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.style.display = "none", ms || 2500);
 }
 
-// ============================================================
-// లైక్ బటన్: ఒక ఫోన్ నుంచి ఒక్క లైక్ (మళ్ళీ నొక్కితే తీసేస్తుంది)
-// ============================================================
 window.toggleLike = function(id, e) {
   if (e) e.stopPropagation();
   const span = document.getElementById('l-' + id);
@@ -404,7 +446,6 @@ window.toggleLike = function(id, e) {
   } catch (err) {}
 };
 
-// నల్ల పట్టీలు రాకుండా: ఫోటో పరిమాణానికి తగ్గట్టు ఫోటో బాక్స్ ఎత్తు సెట్ చేయడం
 function mediaLimits() {
   const w = (viewport && viewport.clientWidth) || window.innerWidth;
   const vh = (viewport && viewport.clientHeight) || (window.innerHeight - 122);
@@ -425,11 +466,6 @@ window.fitMedia = function(img) {
   } catch (e) {}
 };
 
-// ============================================================
-// వివరణ నీట్‌గా కట్: స్క్రీన్‌లో పూర్తిగా కనిపించే చివరి లైన్ దగ్గర ఆగుతుంది
-// (సగం కట్ అయిన లైన్, మసక ఫేడ్ ఉండవు). మిగతాది "ఇంకా చదవండి..." లో.
-// ప్రతి ఫోన్ స్క్రీన్ సైజ్‌కి తగ్గట్టు ఆటోమేటిక్‌గా లెక్కిస్తుంది.
-// ============================================================
 function fitDesc(card) {
   try {
     const d = card && card.querySelector('.news-desc');
@@ -457,7 +493,7 @@ function fitDesc(card) {
     m.remove();
     if (!rects.length) return;
     const maxB = Math.max(...rects.map(r => r.b));
-    if (maxB <= H) return;                       // మొత్తం మేటర్ పడుతుంది: కట్ అవసరం లేదు
+    if (maxB <= H) return;
     let last = null;
     rects.forEach(r => { if (r.b <= H && (!last || r.b > last.b)) last = r; });
     if (!last) return;
@@ -494,6 +530,7 @@ function createYtPlayer(uid, ytId) {
         playerVars: {
           autoplay: 1, mute: 1, playsinline: 1, controls: 0, rel: 0,
           showinfo: 0, modestbranding: 1, loop: 1, playlist: ytId, enablejsapi: 1,
+          widget_referrer: window.location.href,
           origin: window.location.origin && window.location.origin !== 'null' ? window.location.origin : undefined
         },
         events: {
@@ -603,7 +640,6 @@ function makeCardElement(item, index) {
   else if (item.type === 'ad') card.innerHTML = createAdCardHtml(item.data);
   else if (item.type === 'joke') card.innerHTML = createJokeCardHtml(item.data, item.uid);
 
-  // యూట్యూబ్ వీడియో బాక్స్‌ని 16:9 కి సరిచేయడం (నల్ల పట్టీలు రాకుండా)
   if (item.type === 'news' && getYouTubeId(item.data.mediaUrl)) {
     const box = card.querySelector('.news-media');
     if (box) {
@@ -675,7 +711,6 @@ async function loadNextNewsPage() {
 
     let snap, fromCache = false, serverPromise = null;
     if (!lastNewsDoc) {
-      // మొదటి పేజీ: సర్వర్ 2.5 సెకన్లలో రాకపోతే / నెట్ లేకపోతే, ఫోన్‌లో సేవ్ అయిన వార్తలు వెంటనే చూపిస్తాం
       serverPromise = getDocs(q);
       const quick = await Promise.race([
         serverPromise.catch(() => null),
@@ -703,7 +738,6 @@ async function loadNextNewsPage() {
     });
     if (wasEmpty && feedItems.length > 0) firstItemReady();
 
-    // సేవ్ అయిన వార్తలతో తెరిచినప్పుడు: సర్వర్ నుంచి వచ్చే కొత్త వార్తలను తర్వాత జోడిస్తాం
     if (fromCache && serverPromise) {
       serverPromise.then(s => {
         const fresh = [];
@@ -766,10 +800,6 @@ async function boot() {
 }
 boot();
 
-/*
-  3D Cube ఫుల్-విజువల్ ఇంజిన్:
-  ప్రస్తుత కార్డు, కింద కార్డు, పైన కార్డు అన్నీ 3D లో కళ్లకు స్పష్టంగా కనిపిస్తాయి!
-*/
 function renderCubeAtRest() {
   if (viewport) cubeH = viewport.clientHeight || (window.innerHeight - 122);
   track.style.transition = "none";
@@ -855,6 +885,7 @@ function updateBottomActions() {
       <i class="fas fa-bell btn-icon bell-icon"></i><span>${window.isUserFollowing?'ఫాలోయింగ్':'ఫాలో'}</span>
     </button>`;
 }
+window.refreshBell = updateBottomActions;
 
 window.handleVideoClick = function(uid, e) {
   if (e) e.stopPropagation();
@@ -922,7 +953,10 @@ window.openCardArticle = function(uid) {
   const ytId = getYouTubeId(data.mediaUrl);
   let fullMedia = '';
   if (ytId) {
-    fullMedia = `<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; margin-bottom:15px;"><iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen allow="autoplay"></iframe></div>`;
+    // యూట్యూబ్ వ్యూ లెక్కలోకి రావడానికి: అసలైన యూట్యూబ్ ప్లేయర్, referrer తో, సౌండ్ తో (మ్యూట్ కాదు)
+    const origin = (window.location.origin && window.location.origin !== 'null') ? '&origin=' + encodeURIComponent(window.location.origin) : '';
+    const src = `https://www.youtube.com/embed/${ytId}?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1${origin}`;
+    fullMedia = `<div style="position:relative; padding-bottom:56.25%; height:0; overflow:hidden; border-radius:12px; margin-bottom:15px;"><iframe src="${src}" title="YouTube video" style="position:absolute; top:0; left:0; width:100%; height:100%; border:0;" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"></iframe></div>`;
   } else if (data.mediaType === 'video') {
     fullMedia = `<video src="${data.mediaUrl}" controls autoplay playsinline style="width:100%; border-radius:10px;"></video>`;
   } else {
@@ -941,23 +975,71 @@ window.closeFullNews = () => {
   manageActiveVideo();
 };
 
-window.handleBell = async () => {
-  try {
-    window.OneSignalDeferred = window.OneSignalDeferred || [];
-    window.OneSignalDeferred.push(async function(OneSignal) {
-      const permission = await OneSignal.Notifications.requestPermission();
-      if (permission) {
-        await OneSignal.User.PushSubscription.optIn();
+// ============================================================
+// గంట ఐకాన్: ఒక్క క్లిక్ = ఒక్క "Allow" = సబ్స్క్రైబ్.
+// (పాత కోడ్ లో requestPermission() ఫలితం తప్పుగా చదివి, Allow చేసినా "Allow చేయండి" అని చూపేది)
+// ఇప్పుడు నేరుగా optIn() వాడుతున్నాం: పర్మిషన్ అడిగి, సబ్స్క్రైబ్ కూడా చేస్తుంది.
+// ============================================================
+window.handleBell = function() {
+  const ua = navigator.userAgent || '';
+  const isAndroid = /Android/i.test(ua);
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  const standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  // వాట్సాప్ / ఫేస్‌బుక్ / ఇన్‌స్టాగ్రామ్ లోపల తెరిచే బ్రౌజర్ లలో నోటిఫికేషన్స్ పనిచేయవు
+  const inApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Snapchat|Telegram|Line\/|; wv\)/i.test(ua);
+  const noNotif = (typeof Notification === 'undefined');
+
+  if (isIOS && !standalone) {
+    showToast("ఐఫోన్ లో: Safari లో తెరిచి, షేర్ ⬆️ → 'Add to Home Screen' చేసి, ఆ ఐకాన్ నుంచి గంట నొక్కండి", 7000);
+    return;
+  }
+  if (isAndroid && (inApp || noNotif)) {
+    showToast("Chrome లో తెరుస్తున్నాం... అక్కడ గంట నొక్కి Allow చేయండి", 3500);
+    setTimeout(() => {
+      window.location.href = 'intent://' + location.host + location.pathname + location.search +
+        '#Intent;scheme=https;package=com.android.chrome;end';
+    }, 900);
+    return;
+  }
+
+  window.OneSignalDeferred = window.OneSignalDeferred || [];
+  window.OneSignalDeferred.push(async function(OneSignal) {
+    try {
+      if (OneSignal.User.PushSubscription.optedIn) {
+        window.isUserFollowing = true;
+        localStorage.setItem("news_following", "true");
+        updateBottomActions();
+        showToast("మీరు ఇప్పటికే ఫాలో అవుతున్నారు ✓");
+        return;
+      }
+      if (typeof Notification !== 'undefined' && Notification.permission === 'denied') {
+        showToast("నోటిఫికేషన్స్ బ్లాక్ అయ్యాయి. అడ్రస్ బార్ లో 🔒 నొక్కి → నోటిఫికేషన్స్ → Allow చేయండి, తర్వాత మళ్ళీ గంట నొక్కండి", 6000);
+        return;
+      }
+      await OneSignal.User.PushSubscription.optIn();
+      const ok = !!OneSignal.User.PushSubscription.optedIn ||
+                 (typeof Notification !== 'undefined' && Notification.permission === 'granted');
+      if (ok) {
         window.isUserFollowing = true;
         localStorage.setItem("news_following", "true");
         showToast("NB | అలెర్ట్స్ ఆన్ అయ్యాయి! 🔔");
-        updateBottomActions();
-      } else { showToast("దయచేసి నోటిఫికేషన్స్ Allow చేయండి!"); }
-    });
-  } catch (e) { alert("నోటిఫికేషన్ పర్మిషన్ ఇవ్వాలి!"); }
+      } else if (isAndroid && Notification.permission === 'default') {
+        // పర్మిషన్ బాక్స్ రాలేదు: ఇది ఇన్-యాప్ బ్రౌజర్ కావచ్చు, Chrome లో తెరిపిద్దాం
+        showToast("Chrome లో తెరుస్తున్నాం... అక్కడ గంట నొక్కి Allow చేయండి", 3500);
+        setTimeout(() => {
+          window.location.href = 'intent://' + location.host + location.pathname + location.search +
+            '#Intent;scheme=https;package=com.android.chrome;end';
+        }, 900);
+      } else {
+        showToast("నోటిఫికేషన్స్ కోసం Allow నొక్కండి");
+      }
+      updateBottomActions();
+    } catch (e) {
+      showToast("ఇప్పుడు కుదరలేదు, ఒక్క క్షణం ఆగి మళ్ళీ గంట నొక్కండి");
+    }
+  });
 };
 
-// 3D Cube Rotation Engine (Smooth Real-time 3D Rotation)
 let startY = 0, isDragging = false;
 viewport.addEventListener("touchstart", (e) => {
   if (isAnimating) return;
