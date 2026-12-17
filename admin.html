@@ -5,177 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NB Master Admin - News Bytes</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- ఇదే ఫాంట్ లింక్ వార్తలు చూపించే పేజీ (news_bytes index.html) లో కూడా పెట్టాలి -->
 <link href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@400;700;800&family=Gidugu&family=Hind+Guntur:wght@400;700&family=Mandali&family=Noto+Sans+Telugu:wght@400;600;700;800;900&family=NTR&family=Ponnala&family=Ramabhadra&family=Suranna&family=Tenali+Ramakrishna&display=swap" rel="stylesheet">
-
 <style>
 * { box-sizing: border-box; }
-body {
-    font-family: 'Noto Sans Telugu', 'Segoe UI', Arial, sans-serif;
-    background-color: #f4f6f9;
-    margin: 0;
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-}
-
-.top-header {
-    width: 100%;
-    max-width: 500px;
-    background: #fff;
-    line-height: 0;
-    border-radius: 14px;
-    overflow: hidden;
-    margin-bottom: 18px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.12);
-}
+body { font-family: 'Noto Sans Telugu', 'Segoe UI', Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; }
+.top-header { width: 100%; max-width: 500px; background: #fff; line-height: 0; border-radius: 14px; overflow: hidden; margin-bottom: 18px; box-shadow: 0 4px 18px rgba(0,0,0,0.12); }
 .top-header img { width: 100%; height: auto; display: block; }
-
-.admin-card {
-    background: white;
-    width: 100%;
-    max-width: 480px;
-    border-radius: 22px;
-    padding: 24px;
-    box-sizing: border-box;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-    border-top: 7px solid #e60000;
-    position: relative;
-    margin-bottom: 20px;
-}
+.admin-card { background: white; width: 100%; max-width: 480px; border-radius: 22px; padding: 24px; box-sizing: border-box; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border-top: 7px solid #e60000; position: relative; margin-bottom: 20px; }
 .close-icon { position: absolute; top: 18px; right: 20px; font-size: 24px; color: #888; cursor: pointer; transition: 0.2s; }
 .close-icon:hover { color: #e60000; transform: rotate(90deg); }
-
-h2 {
-    font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif;
-    color: #e60000;
-    font-size: 24px;
-    font-weight: 900;
-    text-align: center;
-    margin: 0 0 22px 0;
-    letter-spacing: 0.5px;
-}
-
-h3 {
-    font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif;
-    font-size: 18px;
-    font-weight: 800;
-    letter-spacing: 0.3px;
-}
-
+h2 { font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif; color: #e60000; font-size: 24px; font-weight: 900; text-align: center; margin: 0 0 22px 0; letter-spacing: 0.5px; }
+h3 { font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 0.3px; }
 .form-group { margin-bottom: 18px; }
-
-label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-    margin-bottom: 8px;
-    color: #1a1a1a;
-    letter-spacing: 0.3px;
-}
+label { display: flex; align-items: center; gap: 6px; font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif; font-size: 16px; font-weight: 800; margin-bottom: 8px; color: #1a1a1a; letter-spacing: 0.3px; }
 label i { color: #e60000; font-size: 14px; }
-
-input, textarea, select {
-    width: 100%;
-    padding: 13px 15px;
-    border: 1.5px solid #dcdfe6;
-    border-radius: 12px;
-    box-sizing: border-box;
-    font-size: 15.5px;
-    font-family: 'Noto Sans Telugu', sans-serif;
-    font-weight: 700;
-    outline: none;
-    transition: 0.25s;
-    background: #fafbfc;
-}
-input:focus, textarea:focus, select:focus {
-    border-color: #e60000;
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(230,0,0,0.1);
-}
+input, textarea, select { width: 100%; padding: 13px 15px; border: 1.5px solid #dcdfe6; border-radius: 12px; box-sizing: border-box; font-size: 15.5px; font-family: 'Noto Sans Telugu', sans-serif; font-weight: 700; outline: none; transition: 0.25s; background: #fafbfc; }
+input:focus, textarea:focus, select:focus { border-color: #e60000; background: #fff; box-shadow: 0 0 0 3px rgba(230,0,0,0.1); }
 textarea { height: 110px; resize: none; line-height: 1.6; }
 select { cursor: pointer; }
-
-.btn-file {
-    border: 2.5px dashed #c0c6d4;
-    color: #4a5568;
-    background: #f8fafc;
-    padding: 14px;
-    border-radius: 14px;
-    text-align: center;
-    cursor: pointer;
-    display: block;
-    font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif;
-    font-weight: 800;
-    font-size: 15px;
-    transition: 0.25s;
-}
-.btn-file:hover {
-    border-color: #e60000;
-    background: #fff5f5;
-    color: #e60000;
-}
-
-.post-btn {
-    background: linear-gradient(135deg, #ff1a1a 0%, #cc0000 100%);
-    color: white;
-    border: none;
-    padding: 16px;
-    width: 100%;
-    border-radius: 14px;
-    font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif;
-    font-size: 19px;
-    font-weight: 900;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    margin-top: 15px;
-    box-shadow: 0 6px 20px rgba(230,0,0,0.3);
-    transition: 0.25s;
-}
+.btn-file { border: 2.5px dashed #c0c6d4; color: #4a5568; background: #f8fafc; padding: 14px; border-radius: 14px; text-align: center; cursor: pointer; display: block; font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif; font-weight: 800; font-size: 15px; transition: 0.25s; }
+.btn-file:hover { border-color: #e60000; background: #fff5f5; color: #e60000; }
+.post-btn { background: linear-gradient(135deg, #ff1a1a 0%, #cc0000 100%); color: white; border: none; padding: 16px; width: 100%; border-radius: 14px; font-family: 'Ramabhadra', 'Noto Sans Telugu', sans-serif; font-size: 19px; font-weight: 900; letter-spacing: 0.5px; cursor: pointer; margin-top: 15px; box-shadow: 0 6px 20px rgba(230,0,0,0.3); transition: 0.25s; }
 .post-btn:active { transform: scale(0.98); }
 .post-btn:disabled { background: #ccc; box-shadow: none; cursor: not-allowed; }
-
 .news-list-container { width: 100%; max-width: 480px; margin-top: 10px; margin-bottom: 25px; }
-.news-item {
-    background: white;
-    padding: 14px 16px;
-    border-radius: 16px;
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-    border-left: 6px solid #e60000;
-}
+.news-item { background: white; padding: 14px 16px; border-radius: 16px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border-left: 6px solid #e60000; }
 .news-info { flex-grow: 1; overflow: hidden; }
-.cat-badge {
-    display: inline-block;
-    font-family: 'Ramabhadra', sans-serif;
-    font-size: 12px;
-    font-weight: 800;
-    color: #e60000;
-    background: #ffebeb;
-    padding: 2px 8px;
-    border-radius: 6px;
-    margin-bottom: 4px;
-}
-.news-info span.item-title {
-    font-family: 'Noto Sans Telugu', sans-serif;
-    font-weight: 800;
-    color: #222;
-    font-size: 15.5px;
-    display: block;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
+.cat-badge { display: inline-block; font-family: 'Ramabhadra', sans-serif; font-size: 12px; font-weight: 800; color: #e60000; background: #ffebeb; padding: 2px 8px; border-radius: 6px; margin-bottom: 4px; }
+.news-info span.item-title { font-family: 'Noto Sans Telugu', sans-serif; font-weight: 800; color: #222; font-size: 15.5px; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .news-stats { font-size: 12px; color: #777; margin-top: 4px; display: flex; gap: 14px; font-weight: 700; }
 .news-stats .fa-heart { color: #e53935; }
 .item-actions { display: flex; gap: 18px; align-items: center; padding-left: 10px; }
@@ -183,23 +42,11 @@ select { cursor: pointer; }
 .copy-icon { color: #666; font-size: 21px; cursor: pointer; }
 .edit-icon { color: #0044ff; font-size: 22px; cursor: pointer; }
 .del-icon { color: #e60000; font-size: 22px; cursor: pointer; }
-#status {
-    text-align: center;
-    padding: 12px;
-    border-radius: 10px;
-    margin-top: 15px;
-    font-family: 'Ramabhadra', sans-serif;
-    font-size: 16px;
-    font-weight: 800;
-    display: none;
-}
-
+#status { text-align: center; padding: 12px; border-radius: 10px; margin-top: 15px; font-family: 'Ramabhadra', sans-serif; font-size: 16px; font-weight: 800; display: none; }
 .stat-bar { background: #fff4f4; border: 1px solid #ffd0d0; border-radius: 12px; padding: 10px 14px; margin-bottom: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 15px; font-weight: 700; color: #444; }
 .stat-bar b { font-size: 22px; color: #d32f2f; }
 .stat-bar .fa-bell { color: #d32f2f; }
 .stat-bar .fa-rotate { color: #888; cursor: pointer; }
-
-/* ---------- రిచ్ ఎడిటర్ ---------- */
 .rt-toolbar { background: #f5f6f8; border: 1.5px solid #dcdfe6; border-bottom: none; border-radius: 12px 12px 0 0; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .rt-toolbar .row-break { flex-basis: 100%; height: 0; }
 .rt-btn { background: #fff; border: 1px solid #ccc; border-radius: 6px; padding: 6px 10px; font-size: 13px; cursor: pointer; font-weight: bold; color: #333; min-width: 34px; font-family: 'Noto Sans Telugu', sans-serif; }
@@ -213,12 +60,8 @@ select { cursor: pointer; }
 .swatch.on { transform: scale(1.22); box-shadow: 0 0 0 3px #fff, 0 0 0 5px #111, 0 0 12px 3px rgba(0,0,0,0.3); }
 .swatch.on::after { content: "✓"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; font-weight: 900; }
 @supports (color: color-mix(in srgb, red 50%, blue)) {
-  #newsDesc [style*="--c"], #pvText[style*="--c"] {
-    background-image: linear-gradient(180deg, color-mix(in srgb, var(--c) 58%, #fff) 0%, var(--c) 42%, color-mix(in srgb, var(--c) 78%, #000) 100%);
-    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-  }
+  #newsDesc [style*="--c"], #pvText[style*="--c"] { background-image: linear-gradient(180deg, color-mix(in srgb, var(--c) 58%, #fff) 0%, var(--c) 42%, color-mix(in srgb, var(--c) 78%, #000) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 }
-/* స్పష్టంగా మామూలు రంగు ఎంచుకున్న భాగం, పైనున్న రంగు గ్లాస్ ప్రభావం వారసత్వంగా తీసుకోకుండా */
 #newsDesc span[style*="color"]:not([style*="--c"]) { -webkit-text-fill-color: currentcolor; }
 .rt-btn.on { background: #ffe066; border-color: #e0a800; box-shadow: 0 0 0 3px rgba(255,190,0,0.5); }
 .rt-preview { min-width: 70px; height: 36px; padding: 0 12px; border: 1.5px solid #bbb; border-radius: 8px; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #333; }
@@ -228,202 +71,74 @@ select { cursor: pointer; }
 #newsDesc:empty:before { content: attr(data-placeholder); color: #999; }
 </style>
 </head>
-
 <body>
 <div class="top-header">
-    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2mta9Iy8-4mBSEIR9zBP3rQegrCAOnmCWv8AIs8Y1a9MYgBWIzg7IcajCAH_wmEXmfsyglaEELRXheyQFqlm-PHMmDpppi-aDuNEgCYEK5Dc_kSmjoFgoIyUpD44Ke26C3LzVrt00pD9VC00P5I7wgf8jssacWWdE3xbu609hb5qpOGh3NlKjyCPyn7yg/s1844/106383.png">
+    <img src="https://vallibabu15.github.io/news_bytes/IMG-20261217-WA8839.jpg">
 </div>
-
 <div style="font-size:12px; color:#1f4fe0; font-weight:700; text-align:center; margin:-6px 0 10px;">వెర్షన్ v3.4 · కలర్ + బోల్డ్ ఫిక్స్</div>
-
 <div class="admin-card">
     <i class="fas fa-sync close-icon" onclick="location.reload()" title="రీఫ్రెష్ చేయండి"></i>
     <h2 id="formTitle">కొత్త వార్త పోస్ట్ చేయండి</h2>
-
-    <div class="stat-bar">
-        <i class="fas fa-bell"></i>
-        <span>సబ్స్క్రైబర్లు:</span>
-        <b id="subCount">...</b>
-        <i class="fas fa-rotate" id="subRefresh" title="రీఫ్రెష్"></i>
-    </div>
-
+    <div class="stat-bar"><i class="fas fa-bell"></i><span>సబ్స్క్రైబర్లు:</span><b id="subCount">...</b><i class="fas fa-rotate" id="subRefresh" title="రీఫ్రెష్"></i></div>
     <div class="form-group">
         <label><i class="fas fa-photo-video"></i> మీడియా ఎంపిక (ఫోటో లేదా యూట్యూబ్)</label>
         <input type="file" id="newsMedia" accept="image/*,video/*" style="display:none" onchange="document.getElementById('fileName').innerText = this.files[0].name; document.getElementById('newsYtUrl').value = '';">
-        <div class="btn-file" onclick="document.getElementById('newsMedia').click()" id="fileName">
-            <i class="fas fa-cloud-upload-alt" style="margin-right:6px; color:#e60000;"></i> ఫైల్ ఎంచుకోండి (ఫోటో / వీడియో)
-        </div>
-
+        <div class="btn-file" onclick="document.getElementById('newsMedia').click()" id="fileName"><i class="fas fa-cloud-upload-alt" style="margin-right:6px; color:#e60000;"></i> ఫైల్ ఎంచుకోండి (ఫోటో / వీడియో)</div>
         <div style="text-align:center; font-family:'Ramabhadra',sans-serif; font-weight:900; color:#888; margin:8px 0; font-size:13px;">-- లేదా యూట్యూబ్ లింక్ ఇక్కడ పేస్ట్ చేయండి --</div>
-
-        <div style="display:flex; align-items:center; position:relative;">
-            <i class="fab fa-youtube" style="position:absolute; left:14px; color:#ff0000; font-size:22px;"></i>
-            <input type="text" id="newsYtUrl" placeholder="యూట్యూబ్ లింక్ (https://youtu.be/...)" style="padding-left:46px;" oninput="if(this.value.trim()){ document.getElementById('newsMedia').value = ''; document.getElementById('fileName').innerText = 'యూట్యూబ్ లింక్ ఎంచుకోబడింది'; }">
-        </div>
+        <div style="display:flex; align-items:center; position:relative;"><i class="fab fa-youtube" style="position:absolute; left:14px; color:#ff0000; font-size:22px;"></i><input type="text" id="newsYtUrl" placeholder="యూట్యూబ్ లింక్ (https://youtu.be/...)" style="padding-left:46px;" oninput="if(this.value.trim()){ document.getElementById('newsMedia').value = ''; document.getElementById('fileName').innerText = 'యూట్యూబ్ లింక్ ఎంచుకోబడింది'; }"></div>
     </div>
-
-    <div class="form-group">
-        <label><i class="fas fa-layer-group"></i> వార్త విభాగం (Category)</label>
-        <select id="newsCategory">
-            <option value="తాజా వార్తలు">🔥 తాజా వార్తలు (Top News)</option>
-            <option value="రాజకీయం">🏛️ రాజకీయం (Politics)</option>
-            <option value="సినిమా">🎬 సినిమా (Cinema)</option>
-            <option value="స్టాక్ మార్కెట్">📈 స్టాక్ మార్కెట్ / బిజినెస్</option>
-            <option value="క్రీడలు">🏏 క్రీడలు (Sports)</option>
-            <option value="క్రైమ్ / వైరల్">🚨 క్రైమ్ / వైరల్</option>
-            <option value="జాతీయం">🌍 జాతీయం / అంతర్జాతీయం</option>
-            <option value="ఆధ్యాత్మికం / ఇతరాలు">🪔 ఆధ్యాత్మికం / ఇతరాలు</option>
-        </select>
-    </div>
-
-    <div class="form-group">
-        <label><i class="fas fa-heading"></i> వార్త శీర్షిక (Title)</label>
-        <input type="text" id="newsTitle" placeholder="వార్త హెడ్డింగ్ రాయండి...">
-    </div>
-
-    <div class="form-group">
-        <label><i class="fas fa-bell"></i> అలెర్ట్ సారాంశం (Summary - నోటిఫికేషన్ కోసం)</label>
-        <input type="text" id="newsSummary" placeholder="ఫోన్ పైన కనిపించే చిన్న మేటర్...">
-    </div>
-
-    <div class="form-group">
-        <label><i class="fas fa-bullhorn"></i> స్క్రోలింగ్ టిక్కర్ (ఫోటో కింద నడిచే నీలి పట్టీ)</label>
-        <input type="text" id="newsTicker" placeholder="ఖాళీగా వదిలితే సారాంశం/శీర్షిక నడుస్తుంది...">
-    </div>
-
-    <div class="form-group">
-        <label><i class="fas fa-align-left"></i> పూర్తి వివరణ (Description)</label>
-
+    <div class="form-group"><label><i class="fas fa-layer-group"></i> వార్త విభాగం (Category)</label><select id="newsCategory"><option value="తాజా వార్తలు">🔥 తాజా వార్తలు (Top News)</option><option value="రాజకీయం">🏛️ రాజకీయం (Politics)</option><option value="సినిమా">🎬 సినిమా (Cinema)</option><option value="స్టాక్ మార్కెట్">📈 స్టాక్ మార్కెట్ / బిజినెస్</option><option value="క్రీడలు">🏏 క్రీడలు (Sports)</option><option value="క్రైమ్ / వైరల్">🚨 క్రైమ్ / వైరల్</option><option value="జాతీయం">🌍 జాతీయం / అంతర్జాతీయం</option><option value="ఆధ్యాత్మికం / ఇతరాలు">🪔 ఆధ్యాత్మికం / ఇతరాలు</option></select></div>
+    <div class="form-group"><label><i class="fas fa-heading"></i> వార్త శీర్షిక (Title)</label><input type="text" id="newsTitle" placeholder="వార్త హెడ్డింగ్ రాయండి..."></div>
+    <div class="form-group"><label><i class="fas fa-bell"></i> అలెర్ట్ సారాంశం (Summary - నోటిఫికేషన్ కోసం)</label><input type="text" id="newsSummary" placeholder="ఫోన్ పైన కనిపించే చిన్న మేటర్..."></div>
+    <div class="form-group"><label><i class="fas fa-bullhorn"></i> స్క్రోలింగ్ టిక్కర్ (ఫోటో కింద నడిచే నీలి పట్టీ)</label><input type="text" id="newsTicker" placeholder="ఖాళీగా వదిలితే సారాంశం/శీర్షిక నడుస్తుంది..."></div>
+    <div class="form-group"><label><i class="fas fa-align-left"></i> పూర్తి వివరణ (Description)</label>
         <div class="rt-toolbar" id="toolbar">
             <div id="colorPreview" class="rt-preview" title="ఎంచుకున్న రంగు / లావు ఇలా వస్తుంది"><span id="pvText">అఆ Aa</span></div>
-            <select class="rt-select" id="sizeSel" title="ఫాంట్ సైజ్" style="max-width:100px;">
-                <option value="">సైజ్</option>
-                <option value="14">14</option><option value="16">16</option><option value="17">17 (మామూలు)</option><option value="18">18</option><option value="20">20</option><option value="22">22</option><option value="24">24</option><option value="28">28</option><option value="32">32</option><option value="36">36</option><option value="42">42</option><option value="48">48</option>
-            </select>
+            <select class="rt-select" id="sizeSel" title="ఫాంట్ సైజ్" style="max-width:100px;"><option value="">సైజ్</option><option value="14">14</option><option value="16">16</option><option value="17">17 (మామూలు)</option><option value="18">18</option><option value="20">20</option><option value="22">22</option><option value="24">24</option><option value="28">28</option><option value="32">32</option><option value="36">36</option><option value="42">42</option><option value="48">48</option></select>
             <button type="button" class="rt-btn" id="btnBold" title="లావు అక్షరాలు (బోల్డ్)"><b>B</b></button>
-            <select class="rt-select" id="fontSel" title="ఫాంట్">
-                <option value="">ఫాంట్</option>
-                <option value="Noto Sans Telugu">Noto Sans Telugu</option>
-                <option value="Anek Telugu">Anek Telugu</option>
-                <option value="Hind Guntur">Hind Guntur</option>
-                <option value="Ramabhadra">Ramabhadra</option>
-                <option value="Mandali">Mandali</option>
-                <option value="Ponnala">Ponnala</option>
-                <option value="Suranna">Suranna</option>
-                <option value="NTR">NTR</option>
-                <option value="Gidugu">Gidugu</option>
-                <option value="Tenali Ramakrishna">Tenali Ramakrishna</option>
-                <option value="Arial">Arial</option>
-                <option value="Georgia">Georgia</option>
-            </select>
+            <select class="rt-select" id="fontSel" title="ఫాంట్"><option value="">ఫాంట్</option><option value="Noto Sans Telugu">Noto Sans Telugu</option><option value="Anek Telugu">Anek Telugu</option><option value="Hind Guntur">Hind Guntur</option><option value="Ramabhadra">Ramabhadra</option><option value="Mandali">Mandali</option><option value="Ponnala">Ponnala</option><option value="Suranna">Suranna</option><option value="NTR">NTR</option><option value="Gidugu">Gidugu</option><option value="Tenali Ramakrishna">Tenali Ramakrishna</option><option value="Arial">Arial</option><option value="Georgia">Georgia</option></select>
             <span class="row-break"></span>
-
-            <p class="rt-label">రంగు:</p>
-            <span id="swatchBox" style="display:flex; flex-wrap:wrap; gap:9px; align-items:center;"></span>
+            <p class="rt-label">రంగు:</p><span id="swatchBox" style="display:flex; flex-wrap:wrap; gap:9px; align-items:center;"></span>
             <input type="color" class="rt-color" id="colorPick" value="#e0102f" title="ఇతర రంగు ఎంచుకోండి">
             <span class="row-break"></span>
-
             <button type="button" class="rt-btn" id="btnClear" title="ఫార్మాటింగ్ తీసేయి">Clear</button>
         </div>
-
         <div id="newsDesc" contenteditable="true" data-placeholder="వార్త పూర్తి వివరాలు ఇక్కడ రాయండి... (Enter నొక్కితే కొత్త పేరాగ్రాఫ్)"><p><br></p></div>
     </div>
-
-    <div style="display:flex; align-items:center; gap:10px; background:#eaf0ff; border:1.5px dashed #1636e0; border-radius:12px; padding:10px 14px; margin-top:6px; margin-bottom:6px;">
-        <input type="checkbox" id="blueHeading" style="width:22px; height:22px; padding:0; margin:0; cursor:pointer; flex-shrink:0; accent-color:#1636e0;">
-        <label for="blueHeading" style="margin:0; cursor:pointer; font-size:14px;">నోటిఫికేషన్ ఫోటోలో హెడ్డింగ్ బ్లూ లో చూపించు (టిక్ లేకపోతే పాత పద్ధతే)</label>
-    </div>
-
-    <div style="display:flex; align-items:center; gap:10px; background:#fff8e1; border:1.5px dashed #f0b400; border-radius:12px; padding:10px 14px; margin-top:6px;">
-        <input type="checkbox" id="noNotify" style="width:22px; height:22px; padding:0; margin:0; cursor:pointer; flex-shrink:0; accent-color:#e0102f;">
-        <label for="noNotify" style="margin:0; cursor:pointer; font-size:14px;">నోటిఫికేషన్ పంపవద్దు (టెస్ట్ కోసం, వార్త మాత్రమే సేవ్ అవుతుంది)</label>
-    </div>
-
+    <div style="display:flex; align-items:center; gap:10px; background:#eaf0ff; border:1.5px dashed #1636e0; border-radius:12px; padding:10px 14px; margin-top:6px; margin-bottom:6px;"><input type="checkbox" id="blueHeading" style="width:22px; height:22px; padding:0; margin:0; cursor:pointer; flex-shrink:0; accent-color:#1636e0;"><label for="blueHeading" style="margin:0; cursor:pointer; font-size:14px;">నోటిఫికేషన్ ఫోటోలో హెడ్డింగ్ బ్లూ లో చూపించు (టిక్ లేకపోతే పాత పద్ధతే)</label></div>
+    <div style="display:flex; align-items:center; gap:10px; background:#fff8e1; border:1.5px dashed #f0b400; border-radius:12px; padding:10px 14px; margin-top:6px;"><input type="checkbox" id="noNotify" style="width:22px; height:22px; padding:0; margin:0; cursor:pointer; flex-shrink:0; accent-color:#e0102f;"><label for="noNotify" style="margin:0; cursor:pointer; font-size:14px;">నోటిఫికేషన్ పంపవద్దు (టెస్ట్ కోసం, వార్త మాత్రమే సేవ్ అవుతుంది)</label></div>
     <button class="post-btn" id="postBtn">పబ్లిష్ & అలెర్ట్ పంపు</button>
     <div id="status"></div>
 </div>
-
-<div class="news-list-container">
-    <h3 style="text-align:center; color:#444; margin-bottom:15px;">ఇప్పటివరకు వేసిన వార్తలు (Edit/Delete/Share)</h3>
-    <div id="newsList"></div>
-</div>
-
-<div class="admin-card" style="border-top-color:#0044ff;">
-    <h2 style="color:#0044ff;">యాడ్ సెట్టింగ్స్ (Advertise)</h2>
-
-    <div class="form-group">
-        <label style="color:#0044ff;"><i class="fas fa-image" style="color:#0044ff;"></i> ప్రస్తుత యాడ్ ఇమేజ్</label>
-        <img id="adPreview" src="" alt="No ad set" style="width:100%; max-height:180px; object-fit:contain; border-radius:12px; background:#f0f2f5; display:block; margin-bottom:8px;">
-    </div>
-
-    <div class="form-group">
-        <label style="color:#0044ff;"><i class="fas fa-upload" style="color:#0044ff;"></i> కొత్త యాడ్ ఇమేజ్</label>
-        <input type="file" id="adMedia" accept="image/*" style="display:none" onchange="document.getElementById('adFileName').innerText = this.files[0].name">
-        <div class="btn-file" onclick="document.getElementById('adMedia').click()" id="adFileName">క్లిక్ చేసి యాడ్ ఫోటో ఎంచుకోండి</div>
-    </div>
-
-    <div class="form-group">
-        <label style="color:#0044ff;"><i class="fas fa-link" style="color:#0044ff;"></i> క్లిక్ చేస్తే వెళ్ళాల్సిన లింక్ (Website URL)</label>
-        <input type="text" id="adLinkUrl" placeholder="https://...">
-    </div>
-
-    <div class="form-group">
-        <label style="color:#0044ff;"><i class="fas fa-sliders-h" style="color:#0044ff;"></i> ప్రతి ఎన్ని వార్తలకు ఒక యాడ్ చూపించాలి</label>
-        <input type="number" id="adEveryN" min="1" value="4">
-    </div>
-
-    <div class="form-group" style="display:flex; align-items:center; gap:10px; margin-top:10px;">
-        <input type="checkbox" id="adEnabled" style="width:20px; height:20px; cursor:pointer;">
-        <label style="margin:0; cursor:pointer;">యాడ్ చూపించు (ఆన్/ఆఫ్)</label>
-    </div>
-
+<div class="news-list-container"><h3 style="text-align:center; color:#444; margin-bottom:15px;">ఇప్పటివరకు వేసిన వార్తలు (Edit/Delete/Share)</h3><div id="newsList"></div></div>
+<div class="admin-card" style="border-top-color:#0044ff;"><h2 style="color:#0044ff;">యాడ్ సెట్టింగ్స్ (Advertise)</h2>
+    <div class="form-group"><label style="color:#0044ff;"><i class="fas fa-image" style="color:#0044ff;"></i> ప్రస్తుత యాడ్ ఇమేజ్</label><img id="adPreview" src="" alt="No ad set" style="width:100%; max-height:180px; object-fit:contain; border-radius:12px; background:#f0f2f5; display:block; margin-bottom:8px;"></div>
+    <div class="form-group"><label style="color:#0044ff;"><i class="fas fa-upload" style="color:#0044ff;"></i> కొత్త యాడ్ ఇమేజ్</label><input type="file" id="adMedia" accept="image/*" style="display:none" onchange="document.getElementById('adFileName').innerText = this.files[0].name"><div class="btn-file" onclick="document.getElementById('adMedia').click()" id="adFileName">క్లిక్ చేసి యాడ్ ఫోటో ఎంచుకోండి</div></div>
+    <div class="form-group"><label style="color:#0044ff;"><i class="fas fa-link" style="color:#0044ff;"></i> క్లిక్ చేస్తే వెళ్ళాల్సిన లింక్ (Website URL)</label><input type="text" id="adLinkUrl" placeholder="https://..."></div>
+    <div class="form-group"><label style="color:#0044ff;"><i class="fas fa-sliders-h" style="color:#0044ff;"></i> ప్రతి ఎన్ని వార్తలకు ఒక యాడ్ చూపించాలి</label><input type="number" id="adEveryN" min="1" value="4"></div>
+    <div class="form-group" style="display:flex; align-items:center; gap:10px; margin-top:10px;"><input type="checkbox" id="adEnabled" style="width:20px; height:20px; cursor:pointer;"><label style="margin:0; cursor:pointer;">యాడ్ చూపించు (ఆన్/ఆఫ్)</label></div>
     <button class="post-btn" id="adSaveBtn" style="background:linear-gradient(135deg, #0055ff 0%, #0033cc 100%); box-shadow:0 6px 20px rgba(0,68,255,0.3);">యాడ్ సేవ్ చేయి</button>
     <div id="adStatus" style="text-align:center; padding:12px; border-radius:10px; margin-top:15px; font-family:'Ramabhadra', sans-serif; font-weight:800; display:none;"></div>
 </div>
-
-<div class="admin-card" style="border-top-color:#ff7700;">
-    <h2 style="color:#ff7700;">జోక్స్ / శుభాకాంక్షలు పోస్ట్ చేయండి</h2>
-    <p style="font-size:13.5px; font-weight:700; color:#666; margin:-14px 0 16px 0; text-align:center;">టెక్స్ట్ ఇప్పటికే ఫోటో లోపలే ఉండేలా డిజైన్ చేసిన ఇమేజ్ అప్‌లోడ్ చేయండి.</p>
-
-    <div class="form-group">
-        <label style="color:#ff7700;"><i class="fas fa-laugh" style="color:#ff7700;"></i> జోక్/శుభాకాంక్ష ఇమేజ్</label>
-        <input type="file" id="jokeMedia" accept="image/*" style="display:none" onchange="document.getElementById('jokeFileName').innerText = this.files[0].name">
-        <div class="btn-file" onclick="document.getElementById('jokeMedia').click()" id="jokeFileName">క్లిక్ చేసి ఫోటో ఎంచుకోండి</div>
-    </div>
-
-    <div class="form-group">
-        <label style="color:#ff7700;"><i class="fas fa-pencil-alt" style="color:#ff7700;"></i> టైటిల్ (షేర్ కోసం)</label>
-        <input type="text" id="jokeTitle" placeholder="ఉదా: రోజువారీ నవ్వు">
-    </div>
-
+<div class="admin-card" style="border-top-color:#ff7700;"><h2 style="color:#ff7700;">జోక్స్ / శుభాకాంక్షలు పోస్ట్ చేయండి</h2><p style="font-size:13.5px; font-weight:700; color:#666; margin:-14px 0 16px 0; text-align:center;">టెక్స్ట్ ఇప్పటికే ఫోటో లోపలే ఉండేలా డిజైన్ చేసిన ఇమేజ్ అప్‌లోడ్ చేయండి.</p>
+    <div class="form-group"><label style="color:#ff7700;"><i class="fas fa-laugh" style="color:#ff7700;"></i> జోక్/శుభాకాంక్ష ఇమేజ్</label><input type="file" id="jokeMedia" accept="image/*" style="display:none" onchange="document.getElementById('jokeFileName').innerText = this.files[0].name"><div class="btn-file" onclick="document.getElementById('jokeMedia').click()" id="jokeFileName">క్లిక్ చేసి ఫోటో ఎంచుకోండి</div></div>
+    <div class="form-group"><label style="color:#ff7700;"><i class="fas fa-pencil-alt" style="color:#ff7700;"></i> టైటిల్ (షేర్ కోసం)</label><input type="text" id="jokeTitle" placeholder="ఉదా: రోజువారీ నవ్వు"></div>
     <button class="post-btn" id="jokePostBtn" style="background:linear-gradient(135deg, #ff8800 0%, #e65c00 100%); box-shadow:0 6px 20px rgba(255,119,0,0.3);">జోక్ పోస్ట్ చేయి</button>
     <div id="jokeStatus" style="text-align:center; padding:12px; border-radius:10px; margin-top:15px; font-family:'Ramabhadra', sans-serif; font-weight:800; display:none;"></div>
 </div>
-
-<div class="news-list-container">
-    <h3 style="text-align:center; color:#444; margin-bottom:15px;">ఇప్పటివరకు వేసిన జోక్స్ (Delete/Share)</h3>
-    <div id="jokesList"></div>
-</div>
+<div class="news-list-container"><h3 style="text-align:center; color:#444; margin-bottom:15px;">ఇప్పటివరకు వేసిన జోక్స్ (Delete/Share)</h3><div id="jokesList"></div></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
 import { getFirestore, collection, addDoc, serverTimestamp, query, orderBy, onSnapshot, doc, deleteDoc, updateDoc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
-
 const firebaseConfig = { apiKey: "AIzaSyDQJ0x2mFZqoCgiE_34fg9WxomurFWoopg", authDomain: "newsbytes-848a9.firebaseapp.com", projectId: "newsbytes-848a9", storageBucket: "newsbytes-848a9.firebasestorage.app", messagingSenderId: "26695955001", appId: "1:26695955001:web:0c25b74d7a849f4a9d13e8" };
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
-// Media uploads AND push alerts both go through your own Cloudflare Worker.
-// The OneSignal REST key lives only on the Worker (as a secret).
 const R2_UPLOAD_ENDPOINT = "https://newsbytes-upload.vallibabu15.workers.dev";
 const NOTIFY_ENDPOINT = "https://newsbytes-upload.vallibabu15.workers.dev/notify";
 const SUBS_ENDPOINT = "https://newsbytes-upload.vallibabu15.workers.dev/subscribers";
-
 let editID = null;
 const newsCache = {};
-
-// ఫోటో అప్‌లోడ్ చేసే ముందు చిన్నదిగా చేయడం (పెద్ద ఫోటోల వల్లే పబ్లిక్ పేజీ స్లోగా లోడ్ అవుతుంది).
-// 1600px కి మించిన ఫోటోలు తగ్గిస్తుంది; ఇప్పటికే చిన్నవి / GIF / SVG అలాగే వెళ్తాయి; ఏదైనా విఫలమైతే అసలు ఫోటోనే వెళ్తుంది.
 async function compressImage(file, maxDim = 1600, quality = 0.85) {
     let url = null;
     try {
@@ -433,941 +148,100 @@ async function compressImage(file, maxDim = 1600, quality = 0.85) {
         const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
         const s = Math.min(1, maxDim / Math.max(img.naturalWidth, img.naturalHeight));
         const w = Math.round(img.naturalWidth * s), h = Math.round(img.naturalHeight * s);
-        const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, w, h);
-        ctx.drawImage(img, 0, 0, w, h);
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); ctx.drawImage(img, 0, 0, w, h);
         const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', quality));
         if (!blob || blob.size >= file.size) return file;
         return new File([blob], (file.name || 'photo').replace(/\.[^.]+$/, '') + '.jpg', { type: 'image/jpeg' });
-    } catch (e) {
-        return file;
-    } finally {
-        if (url) URL.revokeObjectURL(url);
-    }
+    } catch (e) { return file; } finally { if (url) URL.revokeObjectURL(url); }
 }
-
-function extractYouTubeId(url) {
-    if (!url) return null;
-    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/);
-    return match ? match[1] : null;
-}
-
-// ============================================================
-// సబ్స్క్రైబర్ల సంఖ్య (Worker లో /subscribers రూట్ ఉండాలి; లేకపోతే "—" కనిపిస్తుంది)
-// ============================================================
-async function loadSubscribers() {
-    const el = document.getElementById('subCount');
-    el.innerText = "...";
-    try {
-        const r = await fetch(SUBS_ENDPOINT);
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const j = await r.json();
-        const n = j.count ?? j.messageable_players ?? j.players;
-        el.innerText = (n !== undefined && n !== null) ? Number(n).toLocaleString('en-IN') : "—";
-    } catch (e) {
-        console.warn("Subscriber count failed", e);
-        el.innerText = "—";
-    }
-}
-document.getElementById('subRefresh').addEventListener('click', loadSubscribers);
-loadSubscribers();
-
-// ============================================================
-// రిచ్ టెక్స్ట్ ఎడిటర్
-//  - ఒకే బోల్డ్ బటన్ (B). రంగు + బోల్డ్ రెండూ కలిసి పనిచేస్తాయి.
-//  - ఏ రంగు నొక్కినా అదే పని: ఆ రంగు వర్తిస్తుంది (సెలెక్షన్ ఉంటే సెలెక్ట్ చేసిన అక్షరాలకు,
-//    లేకపోతే ఇకపై టైప్ చేసే అక్షరాలకు).
-// ============================================================
-const editor = document.getElementById('newsDesc');
-const toolbar = document.getElementById('toolbar');
-const ZW = '\u200B';   // కర్సర్ దగ్గర ఫార్మాట్ నిలబెట్టే కనిపించని అక్షరం (సేవ్ చేసేటప్పుడు తీసేస్తాం)
-let savedRange = null;
-
+function extractYouTubeId(url) { if (!url) return null; const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=|shorts\/))([\w-]{11})/); return match ? match[1] : null; }
+async function loadSubscribers() { const el = document.getElementById('subCount'); el.innerText = "..."; try { const r = await fetch(SUBS_ENDPOINT); if (!r.ok) throw new Error("HTTP " + r.status); const j = await r.json(); const n = j.count ?? j.messageable_players ?? j.players; el.innerText = (n !== undefined && n !== null) ? Number(n).toLocaleString('en-IN') : "—"; } catch (e) { console.warn("Subscriber count failed", e); el.innerText = "—"; } }
+document.getElementById('subRefresh').addEventListener('click', loadSubscribers); loadSubscribers();
+const editor = document.getElementById('newsDesc'); const toolbar = document.getElementById('toolbar'); const ZW = '\u200B'; let savedRange = null;
 try { document.execCommand('defaultParagraphSeparator', false, 'p'); } catch (e) {}
-
-function saveSel() {
-    const sel = window.getSelection();
-    if (sel.rangeCount && editor.contains(sel.anchorNode)) {
-        savedRange = sel.getRangeAt(0).cloneRange();
-    }
-}
-function restoreSel() {
-    editor.focus();
-    if (savedRange) {
-        const sel = window.getSelection();
-        sel.removeAllRanges();
-        sel.addRange(savedRange);
-    }
-}
+function saveSel() { const sel = window.getSelection(); if (sel.rangeCount && editor.contains(sel.anchorNode)) { savedRange = sel.getRangeAt(0).cloneRange(); } }
+function restoreSel() { editor.focus(); if (savedRange) { const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(savedRange); } }
 document.addEventListener('selectionchange', () => { saveSel(); updateToolbarState(); });
-
-toolbar.addEventListener('mousedown', (e) => {
-    const t = e.target;
-    if (t.tagName !== 'SELECT' && t.tagName !== 'INPUT' && t.tagName !== 'OPTION') e.preventDefault();
-});
-
-function ensureParagraph() {
-    if (!editor.innerHTML.trim() || editor.innerHTML === '<br>') editor.innerHTML = '<p><br></p>';
-}
-editor.addEventListener('input', ensureParagraph);
-editor.addEventListener('focus', ensureParagraph);
-
-function esc(s) {
-    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-}
-
-// పేస్ట్ చేసినప్పుడు లైన్లు అలాగే పేరాగ్రాఫ్‌లుగా వస్తాయి
-editor.addEventListener('paste', (e) => {
-    e.preventDefault();
-    const text = (e.clipboardData || window.clipboardData).getData('text/plain');
-    const html = text.split(/\r?\n/).map(l => l.trim() ? '<p>' + esc(l) + '</p>' : '').join('');
-    if (html) document.execCommand('insertHTML', false, html);
-});
-
+toolbar.addEventListener('mousedown', (e) => { const t = e.target; if (t.tagName !== 'SELECT' && t.tagName !== 'INPUT' && t.tagName !== 'OPTION') e.preventDefault(); });
+function ensureParagraph() { if (!editor.innerHTML.trim() || editor.innerHTML === '<br>') editor.innerHTML = '<p><br></p>'; }
+editor.addEventListener('input', ensureParagraph); editor.addEventListener('focus', ensureParagraph);
+function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+editor.addEventListener('paste', (e) => { e.preventDefault(); const text = (e.clipboardData || window.clipboardData).getData('text/plain'); const html = text.split(/\r?\n/).map(l => l.trim() ? '<p>' + esc(l) + '</p>' : '').join(''); if (html) document.execCommand('insertHTML', false, html); });
 function styleCSS() { document.execCommand('styleWithCSS', false, true); }
-
-function cmd(name, val) {
-    restoreSel();
-    styleCSS();
-    document.execCommand(name, false, val || null);
-    saveSel();
-}
-
-function selIsCollapsed() {
-    const sel = window.getSelection();
-    return !sel.rangeCount || sel.isCollapsed;
-}
-
-// కర్సర్ ఉన్న ఎలిమెంట్
-function caretEl() {
-    const sel = window.getSelection();
-    if (!sel.rangeCount) return null;
-    let n = sel.anchorNode;
-    if (!n || !editor.contains(n)) return null;
-    if (n.nodeType === 3) n = n.parentElement;
-    return n;
-}
-
-// సెలెక్షన్ లేకుండా (కేవలం కర్సర్ ఉన్నప్పుడు) ఫార్మాట్: కొత్త span లో కనిపించని అక్షరం పెట్టి, కర్సర్ దాని లోపల ఉంచుతాం.
-// ఇకపై టైప్ చేసేవి ఆ span లోనే వస్తాయి. ఇదే span కు రంగు, బోల్డ్ రెండూ కలిసి చేరతాయి.
-function typingSpan(styles) {
-    const sel = window.getSelection();
-    if (!sel.rangeCount) return;
-    const r = sel.getRangeAt(0);
-    let host = r.startContainer;
-    if (host.nodeType === 3) host = host.parentElement;
-    let span;
-    if (host && host !== editor && host.tagName === 'SPAN' && host.textContent === ZW) {
-        span = host;                       // ఇప్పటికే ఖాళీ ఫార్మాట్ span లో ఉన్నాం: అదే మార్చేద్దాం
-        Object.assign(span.style, styles);
-    } else {
-        span = document.createElement('span');
-        Object.assign(span.style, styles);
-        span.appendChild(document.createTextNode(ZW));
-        r.insertNode(span);
-    }
-    const nr = document.createRange();
-    nr.setStart(span.firstChild, 1);
-    nr.collapse(true);
-    sel.removeAllRanges();
-    sel.addRange(nr);
-}
-
-// ---------- బోల్డ్ (ఒకే బటన్) ----------
-function applyBold() {
-    restoreSel();
-    const sel = window.getSelection();
-    if (!sel.rangeCount) return;
-    if (sel.isCollapsed) {
-        const el = caretEl();
-        const isB = el ? parseInt(getComputedStyle(el).fontWeight, 10) >= 600 : false;
-        typingSpan({ fontWeight: isB ? 'normal' : 'bold' });
-    } else {
-        styleCSS();
-        document.execCommand('bold');
-    }
-    annotateColors();
-    saveSel();
-    setTimeout(updateToolbarState, 0);
-}
+function cmd(name, val) { restoreSel(); styleCSS(); document.execCommand(name, false, val || null); saveSel(); }
+function selIsCollapsed() { const sel = window.getSelection(); return !sel.rangeCount || sel.isCollapsed; }
+function caretEl() { const sel = window.getSelection(); if (!sel.rangeCount) return null; let n = sel.anchorNode; if (!n || !editor.contains(n)) return null; if (n.nodeType === 3) n = n.parentElement; return n; }
+function typingSpan(styles) { const sel = window.getSelection(); if (!sel.rangeCount) return; const r = sel.getRangeAt(0); let host = r.startContainer; if (host.nodeType === 3) host = host.parentElement; let span; if (host && host !== editor && host.tagName === 'SPAN' && host.textContent === ZW) { span = host; Object.assign(span.style, styles); } else { span = document.createElement('span'); Object.assign(span.style, styles); span.appendChild(document.createTextNode(ZW)); r.insertNode(span); } const nr = document.createRange(); nr.setStart(span.firstChild, 1); nr.collapse(true); sel.removeAllRanges(); sel.addRange(nr); }
+function applyBold() { restoreSel(); const sel = window.getSelection(); if (!sel.rangeCount) return; if (sel.isCollapsed) { const el = caretEl(); const isB = el ? parseInt(getComputedStyle(el).fontWeight, 10) >= 600 : false; typingSpan({ fontWeight: isB ? 'normal' : 'bold' }); } else { styleCSS(); document.execCommand('bold'); } annotateColors(); saveSel(); setTimeout(updateToolbarState, 0); }
 document.getElementById('btnBold').addEventListener('click', applyBold);
-
-// ---------- రంగు (ప్రతి రంగు, కలర్ పికర్ — అన్నీ ఇదే ఫంక్షన్) ----------
-function applyColor(hex) {
-    restoreSel();
-    const sel = window.getSelection();
-    if (!sel.rangeCount) return;
-    if (sel.isCollapsed) {
-        typingSpan({ color: hex });
-    } else {
-        styleCSS();
-        document.execCommand('foreColor', false, hex);
-    }
-    annotateColors();
-    saveSel();
-    setTimeout(updateToolbarState, 0);
-}
-
-// ---------- Clear ----------
-document.getElementById('btnClear').addEventListener('click', () => {
-    restoreSel();
-    const sel = window.getSelection();
-    if (!sel.rangeCount) return;
-    if (sel.isCollapsed) {
-        typingSpan({ color: DEFAULT_TEXT_COLOR, fontWeight: 'normal' });
-    } else {
-        document.execCommand('removeFormat');
-        const r = sel.getRangeAt(0);
-        editor.querySelectorAll('span').forEach(sp => {
-            if (!r.intersectsNode(sp)) return;
-            sp.style.color = ''; sp.style.fontWeight = ''; sp.style.fontSize = ''; sp.style.fontFamily = '';
-            sp.style.removeProperty('--c');
-            if (!(sp.getAttribute('style') || '').trim()) sp.removeAttribute('style');
-        });
-    }
-    annotateColors();
-    saveSel();
-    setTimeout(updateToolbarState, 0);
-});
-
-let pendingSize = null;
-let syncLockUntil = 0;
-
-function fixSizeSpans(px) {
-    editor.querySelectorAll('font[size="7"]').forEach(f => {
-        const span = document.createElement('span');
-        span.style.fontSize = px + 'px';
-        span.innerHTML = f.innerHTML;
-        f.replaceWith(span);
-    });
-    editor.querySelectorAll('span').forEach(sp => {
-        if (sp.style.fontSize === 'xxx-large') sp.style.fontSize = px + 'px';
-    });
-}
-
-document.getElementById('fontSel').addEventListener('change', (e) => {
-    const name = e.target.value;
-    syncLockUntil = Date.now() + 700;
-    if (!name) return;
-    restoreSel();
-    if (selIsCollapsed()) typingSpan({ fontFamily: "'" + name + "'" });
-    else cmd('fontName', name);
-    saveSel();
-});
-
-document.getElementById('sizeSel').addEventListener('change', (e) => {
-    const px = e.target.value;
-    if (!px) return;
-    pendingSize = px;
-    syncLockUntil = Date.now() + 700;
-    restoreSel();
-    if (selIsCollapsed()) {
-        typingSpan({ fontSize: px + 'px' });
-    } else {
-        styleCSS();
-        document.execCommand('fontSize', false, '7');
-        fixSizeSpans(px);
-    }
-    annotateColors();
-    saveSel();
-});
-
-// టైప్ చేస్తూ ఉన్నప్పుడు కొత్త అక్షరాలకు ఎంచుకున్న సైజ్ వర్తిస్తుంది
-editor.addEventListener('input', () => {
-    if (pendingSize) fixSizeSpans(pendingSize);
-});
-
-// గాఢమైన "రాయల్" రంగులు (ఎడిటర్ మరియు నోటిఫికేషన్ రెండింటికీ)
-const ROYAL_COLORS = [
-    { n: "నలుపు (మామూలు)",  c: "#333333", show: "#111111" },
-    { n: "రాయల్ బ్లూ",       c: "#1b2ee6" },
-    { n: "రెడ్",             c: "#e2061e" },
-    { n: "రాయల్ గ్రీన్",      c: "#008a35" },
-    { n: "రాయల్ పర్పుల్",    c: "#5b13c9" },
-    { n: "రాయల్ ఆరెంజ్",    c: "#ee5500" },
-    { n: "రాయల్ పింక్",      c: "#cf0f6a" },
-    { n: "రాయల్ టీల్",       c: "#007c91" },
-    { n: "రాయల్ గోల్డ్",     c: "#c68600" }
-];
-
-const colorPick = document.getElementById('colorPick');
-colorPick.addEventListener('change', () => applyColor(colorPick.value));
-
-const swatchBox = document.getElementById('swatchBox');
-const DEFAULT_TEXT_COLOR = "#333333";
-const norm = (v) => String(v || "").replace(/\s+/g, "").toLowerCase();
-const hexToRgb = (h) => { const n = parseInt(h.slice(1), 16); return `rgb(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255})`; };
-const swatchEls = [];
-
-function annotateColors() {
-    const normal = norm(hexToRgb(DEFAULT_TEXT_COLOR));
-    editor.querySelectorAll('span[style*="color"]').forEach(sp => {
-        const c = sp.style.color;
-        if (c && norm(c) !== normal) sp.style.setProperty('--c', c);
-        else sp.style.removeProperty('--c');
-    });
-}
+function applyColor(hex) { restoreSel(); const sel = window.getSelection(); if (!sel.rangeCount) return; if (sel.isCollapsed) { typingSpan({ color: hex }); } else { styleCSS(); document.execCommand('foreColor', false, hex); } annotateColors(); saveSel(); setTimeout(updateToolbarState, 0); }
+document.getElementById('btnClear').addEventListener('click', () => { restoreSel(); const sel = window.getSelection(); if (!sel.rangeCount) return; if (sel.isCollapsed) { typingSpan({ color: DEFAULT_TEXT_COLOR, fontWeight: 'normal' }); } else { document.execCommand('removeFormat'); const r = sel.getRangeAt(0); editor.querySelectorAll('span').forEach(sp => { if (!r.intersectsNode(sp)) return; sp.style.color = ''; sp.style.fontWeight = ''; sp.style.fontSize = ''; sp.style.fontFamily = ''; sp.style.removeProperty('--c'); if (!(sp.getAttribute('style') || '').trim()) sp.removeAttribute('style'); }); } annotateColors(); saveSel(); setTimeout(updateToolbarState, 0); });
+let pendingSize = null; let syncLockUntil = 0;
+function fixSizeSpans(px) { editor.querySelectorAll('font[size="7"]').forEach(f => { const span = document.createElement('span'); span.style.fontSize = px + 'px'; span.innerHTML = f.innerHTML; f.replaceWith(span); }); editor.querySelectorAll('span').forEach(sp => { if (sp.style.fontSize === 'xxx-large') sp.style.fontSize = px + 'px'; }); }
+document.getElementById('fontSel').addEventListener('change', (e) => { const name = e.target.value; syncLockUntil = Date.now() + 700; if (!name) return; restoreSel(); if (selIsCollapsed()) typingSpan({ fontFamily: "'" + name + "'" }); else cmd('fontName', name); saveSel(); });
+document.getElementById('sizeSel').addEventListener('change', (e) => { const px = e.target.value; if (!px) return; pendingSize = px; syncLockUntil = Date.now() + 700; restoreSel(); if (selIsCollapsed()) { typingSpan({ fontSize: px + 'px' }); } else { styleCSS(); document.execCommand('fontSize', false, '7'); fixSizeSpans(px); } annotateColors(); saveSel(); });
+editor.addEventListener('input', () => { if (pendingSize) fixSizeSpans(pendingSize); });
+const ROYAL_COLORS = [ { n: "నలుపు (మామూలు)", c: "#333333", show: "#111111" }, { n: "రాయల్ బ్లూ", c: "#1b2ee6" }, { n: "రెడ్", c: "#e2061e" }, { n: "రాయల్ గ్రీన్", c: "#008a35" }, { n: "రాయల్ పర్పుల్", c: "#5b13c9" }, { n: "రాయల్ ఆరెంజ్", c: "#ee5500" }, { n: "రాయల్ పింక్", c: "#cf0f6a" }, { n: "రాయల్ టీల్", c: "#007c91" }, { n: "రాయల్ గోల్డ్", c: "#c68600" } ];
+const colorPick = document.getElementById('colorPick'); colorPick.addEventListener('change', () => applyColor(colorPick.value));
+const swatchBox = document.getElementById('swatchBox'); const DEFAULT_TEXT_COLOR = "#333333"; const norm = (v) => String(v || "").replace(/\s+/g, "").toLowerCase(); const hexToRgb = (h) => { const n = parseInt(h.slice(1), 16); return `rgb(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255})`; }; const swatchEls = [];
+function annotateColors() { const normal = norm(hexToRgb(DEFAULT_TEXT_COLOR)); editor.querySelectorAll('span[style*="color"]').forEach(sp => { const c = sp.style.color; if (c && norm(c) !== normal) sp.style.setProperty('--c', c); else sp.style.removeProperty('--c'); }); }
 editor.addEventListener('input', annotateColors);
-
-function updateToolbarState() {
-    const sel = window.getSelection();
-    if (!sel.rangeCount || !editor.contains(sel.anchorNode)) return;
-    let el = sel.anchorNode;
-    if (el.nodeType === 3) el = el.parentElement;
-    if (!el || !editor.contains(el)) return;
-    const cs = getComputedStyle(el);
-    const cur = norm(cs.color);
-    const bold = parseInt(cs.fontWeight, 10) >= 600;
-
-    swatchEls.forEach(sw => sw.classList.toggle('on', sw.dataset.rgb === cur));
-    document.getElementById('btnBold').classList.toggle('on', bold);
-
-    // ఖాళీ బాక్స్: ఎంచుకున్న రంగు, లావు ఇలా వస్తుందని చూపిస్తుంది
-    const pv = document.getElementById('pvText');
-    if (pv) {
-        const isNormal = !cur || cur === norm(hexToRgb(DEFAULT_TEXT_COLOR));
-        pv.style.color = cur || DEFAULT_TEXT_COLOR;
-        if (isNormal) pv.style.removeProperty('--c'); else pv.style.setProperty('--c', cur);
-        pv.style.fontWeight = bold ? '900' : '400';
-    }
-
-    if (Date.now() >= syncLockUntil) {
-        const px = String(Math.round(parseFloat(cs.fontSize)));
-        const sizeSel = document.getElementById('sizeSel');
-        sizeSel.value = [...sizeSel.options].some(o => o.value === px) ? px : "";
-        const fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim();
-        const fontSel = document.getElementById('fontSel');
-        fontSel.value = [...fontSel.options].some(o => o.value === fam) ? fam : "";
-    }
-}
-
-ROYAL_COLORS.forEach(col => {
-    const sw = document.createElement('span');
-    sw.className = 'swatch';
-    sw.title = col.n;
-    sw.style.backgroundColor = col.show || col.c;
-    sw.dataset.rgb = norm(hexToRgb(col.c));
-    sw.addEventListener('click', () => {
-        colorPick.value = col.c;
-        applyColor(col.c);        // ప్రతి రంగుకూ ఒకే పని: ఆ రంగు వర్తింపజేయడం
-    });
-    swatchEls.push(sw);
-    swatchBox.appendChild(sw);
-});
-swatchEls[0].classList.add('on');
-
-
-
-const PRESETS = {
-    heading: { fontSize: '30px', fontWeight: '800', color: '#0a0a1f' },
-    sub:     { fontSize: '23px', fontWeight: '700', color: '#e0102f' },
-    para:    null
-};
-
-function currentBlock() {
-    const sel = window.getSelection();
-    let node = sel.anchorNode;
-    while (node && node.parentNode !== editor) node = node.parentNode;
-    return node && node.nodeType === 1 ? node : null;
-}
-
-toolbar.querySelectorAll('[data-preset]').forEach(btn => {
-    btn.addEventListener('click', () => {
-        restoreSel();
-        let block = currentBlock();
-        if (!block) {
-            document.execCommand('formatBlock', false, 'p');
-            block = currentBlock();
-        }
-        if (!block) return;
-        block.querySelectorAll('[style]').forEach(el => {
-            el.style.fontSize = ''; el.style.fontWeight = ''; el.style.color = '';
-            if (!el.getAttribute('style')) el.removeAttribute('style');
-        });
-        block.removeAttribute('style');
-        const p = PRESETS[btn.dataset.preset];
-        if (p) {
-            block.style.fontSize = p.fontSize;
-            block.style.fontWeight = p.fontWeight;
-            block.style.color = p.color;
-            block.style.lineHeight = '1.4';
-        }
-        saveSel();
-    });
-});
-
-// హెడ్డింగ్/ఉప శీర్షిక రాసి Enter నొక్కితే, కొత్త లైన్ ఆటోమేటిక్‌గా మామూలు అక్షరాలుగా వస్తుంది
-editor.addEventListener('beforeinput', (e) => {
-    if (e.inputType !== 'insertParagraph') return;
-    setTimeout(() => {
-        const blk = currentBlock();
-        if (!blk || blk.textContent.trim() !== '') return;
-        const prev = blk.previousElementSibling;
-        if (prev && (prev.style.fontSize === '30px' || prev.style.fontSize === '23px')) {
-            blk.removeAttribute('style');
-            blk.innerHTML = '<br>';
-            const r = document.createRange();
-            r.setStart(blk, 0); r.collapse(true);
-            const sel = window.getSelection();
-            sel.removeAllRanges(); sel.addRange(r);
-        }
-    }, 0);
-});
-
-function getCleanHTML() {
-    const clone = editor.cloneNode(true);
-    // ఖాళీగా మిగిలిన ఫార్మాట్ span లు తీసేయి
-    clone.querySelectorAll('span').forEach(sp => {
-        if (!sp.textContent.replace(/\u200B/g, '') && !sp.querySelector('br,img')) sp.remove();
-    });
-    clone.querySelectorAll('div').forEach(d => {
-        const p = document.createElement('p');
-        p.innerHTML = d.innerHTML;
-        if (d.getAttribute('style')) p.setAttribute('style', d.getAttribute('style'));
-        d.replaceWith(p);
-    });
-    const out = document.createElement('div');
-    let cur = null;
-    Array.from(clone.childNodes).forEach(n => {
-        const isBlock = n.nodeType === 1 && /^(P|H[1-6]|UL|OL|BLOCKQUOTE)$/.test(n.tagName);
-        if (isBlock) { cur = null; out.appendChild(n); }
-        else {
-            if (!cur) { cur = document.createElement('p'); out.appendChild(cur); }
-            cur.appendChild(n);
-        }
-    });
-    while (out.lastChild && out.lastChild.nodeType === 1 && !out.lastChild.textContent.replace(/\u200B/g, '').trim() && !out.lastChild.querySelector('img')) {
-        out.removeChild(out.lastChild);
-    }
-    return out.innerHTML.replace(/\u200B/g, '');
-}
-
-function loadIntoEditor(desc) {
-    desc = desc || '';
-    if (!/<(p|div|br|h[1-6])[\s>\/]/i.test(desc)) {
-        desc = desc.split(/\n+/).filter(l => l.trim()).map(l => '<p>' + l + '</p>').join('');
-    }
-    editor.innerHTML = desc || '<p><br></p>';
-    // పాత వార్తల్లోని <b> (నీలి బోల్డ్) ని ఇప్పటి పద్ధతిలోకి మార్చడం: లావు + నీలి రంగు
-    editor.querySelectorAll('b, strong').forEach(b => {
-        const s = document.createElement('span');
-        s.style.fontWeight = 'bold';
-        s.style.color = '#1b2ee6';
-        s.innerHTML = b.innerHTML;
-        b.replaceWith(s);
-    });
-    annotateColors();
-}
-
-// ============================================================
-// వార్తల జాబితా
-// ============================================================
-function makeIcon(cls, title, handler) {
-    const i = document.createElement('i');
-    i.className = cls;
-    if (title) i.title = title;
-    i.addEventListener('click', handler);
-    return i;
-}
-
-onSnapshot(query(collection(db, "news"), orderBy("timestamp", "desc")), (snapshot) => {
-    const container = document.getElementById('newsList');
-    container.innerHTML = "";
-    snapshot.forEach(newsDoc => {
-        const data = newsDoc.data();
-        const id = newsDoc.id;
-        newsCache[id] = data;
-
-        const item = document.createElement('div');
-        item.className = "news-item";
-
-        const info = document.createElement('div');
-        info.className = "news-info";
-
-        const badge = document.createElement('span');
-        badge.className = "cat-badge";
-        badge.textContent = data.category || "తాజా వార్తలు";
-
-        const titleEl = document.createElement('span');
-        titleEl.className = "item-title";
-        titleEl.textContent = data.title || "";
-
-        const stats = document.createElement('div');
-        stats.className = "news-stats";
-        stats.innerHTML = `<span><i class="fas fa-eye"></i> ${Number(data.views) || 0}</span><span><i class="fas fa-heart"></i> ${Number(data.likes) || 0}</span>`;
-
-        info.appendChild(badge);
-        info.appendChild(titleEl);
-        info.appendChild(stats);
-
-        const actions = document.createElement('div');
-        actions.className = "item-actions";
-        actions.appendChild(makeIcon("fab fa-whatsapp wa-icon", "", () => window.shareWA(id)));
-        actions.appendChild(makeIcon("fas fa-copy copy-icon", "లింక్ కాపీ చేయి", () => window.copyLink(id, 'id')));
-        actions.appendChild(makeIcon("fas fa-edit edit-icon", "", () => window.editNews(id)));
-        actions.appendChild(makeIcon("fas fa-trash-alt del-icon", "", () => window.deleteNews(id)));
-
-        item.appendChild(info);
-        item.appendChild(actions);
-        container.appendChild(item);
-    });
-});
-
-onSnapshot(query(collection(db, "jokes"), orderBy("timestamp", "desc")), (snapshot) => {
-    const container = document.getElementById('jokesList');
-    if (!container) return;
-    container.innerHTML = "";
-    snapshot.forEach(jokeDoc => {
-        const data = jokeDoc.data();
-        const cleanTitle = (data.title || "జోక్").replace(/'/g, "");
-        const item = document.createElement('div');
-        item.className = "news-item";
-        item.style.borderLeftColor = "#ff7700";
-        item.innerHTML = `
-            <div class="news-info"><span class="item-title">${cleanTitle}</span></div>
-            <div class="item-actions">
-                <i class="fab fa-whatsapp wa-icon" onclick="shareJokeWA('${jokeDoc.id}', '${cleanTitle}')"></i>
-                <i class="fas fa-copy copy-icon" onclick="copyLink('${jokeDoc.id}', 'jid')" title="లింక్ కాపీ చేయి"></i>
-                <i class="fas fa-trash-alt del-icon" onclick="deleteJoke('${jokeDoc.id}')"></i>
-            </div>
-        `;
-        container.appendChild(item);
-    });
-});
-
-window.shareJokeWA = (id, title) => {
-    const liveLink = `https://vallibabu15.github.io/news_bytes/?jid=${id}`;
-    const text = encodeURIComponent(`NB | *${title}*\n\n${liveLink}`);
-    window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
-};
-
-window.deleteJoke = async (id) => {
-    if (confirm("ఈ జోక్‌ని తీసివేయాలా?")) {
-        await deleteDoc(doc(db, "jokes", id));
-    }
-};
-
-document.getElementById('jokePostBtn').addEventListener('click', async () => {
-    const jokeFile = document.getElementById('jokeMedia').files[0];
-    const title = document.getElementById('jokeTitle').value.trim();
-    const btn = document.getElementById('jokePostBtn');
-    const status = document.getElementById('jokeStatus');
-
-    if (!jokeFile) {
-        alert("ఫోటో ఎంచుకోండి!");
-        return;
-    }
-
-    btn.disabled = true;
-    status.style.display = "block";
-    status.style.color = "blue";
-    status.innerText = "ఫోటో అప్‌లోడ్ అవుతోంది...";
-
-    try {
-        const formData = new FormData();
-        formData.append("file", await compressImage(jokeFile));
-
-        const res = await fetch(R2_UPLOAD_ENDPOINT, { method: "POST", body: formData });
-        const cloudData = await res.json();
-        if (!res.ok || !cloudData.secure_url) throw new Error("ఫోటో అప్‌లోడ్ విఫలమైంది!");
-
-        await addDoc(collection(db, "jokes"), {
-            title: title || "",
-            mediaUrl: cloudData.secure_url,
-            mediaType: "image",
-            views: 0,
-            createdAtMillis: Date.now(),
-            timestamp: serverTimestamp()
-        });
-
-        document.getElementById('jokeTitle').value = "";
-        document.getElementById('jokeMedia').value = "";
-        document.getElementById('jokeFileName').innerText = "క్లిక్ చేసి ఫోటో ఎంచుకోండి";
-
-        status.style.color = "green";
-        status.innerText = "జోక్ పోస్ట్ అయింది! 🏆";
-    } catch (e) {
-        status.style.color = "red";
-        status.innerText = e.message || "Error! మళ్ళీ ప్రయత్నించండి.";
-    } finally {
-        btn.disabled = false;
-        setTimeout(() => { status.style.display = "none"; }, 4000);
-    }
-});
-
-window.copyLink = (id, param) => {
-    const link = `https://vallibabu15.github.io/news_bytes/?${param}=${id}`;
-    navigator.clipboard.writeText(link).then(() => {
-        const t = document.createElement('div');
-        t.innerText = "లింక్ కాపీ అయ్యింది ✓";
-        t.style.cssText = "position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.85); color:#fff; padding:9px 20px; border-radius:20px; font-size:13px; z-index:9999;";
-        document.body.appendChild(t);
-        setTimeout(() => t.remove(), 2000);
-    });
-};
-
-window.shareWA = (id) => {
-    const title = (newsCache[id] && newsCache[id].title) || "";
-    const liveLink = `https://vallibabu15.github.io/news_bytes/?id=${id}`;
-    const text = encodeURIComponent(`NB | *${title}*\n\nవార్త ఇక్కడ చూడండి:\n${liveLink}`);
-    window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
-};
-
-window.editNews = (id) => {
-    const data = newsCache[id];
-    if (!data) return;
-    editID = id;
-    document.getElementById('newsTitle').value = data.title || "";
-    loadIntoEditor(data.desc);
-    document.getElementById('newsSummary').value = data.summary || "";
-    document.getElementById('newsTicker').value = data.ticker || "";
-    document.getElementById('newsCategory').value = data.category || "తాజా వార్తలు";
-    if (data.mediaType === 'youtube' && data.mediaUrl) {
-        document.getElementById('newsYtUrl').value = data.mediaUrl;
-        document.getElementById('fileName').innerText = "యూట్యూబ్ వీడియో లింక్ జోడించబడింది";
-    }
-    document.getElementById('postBtn').innerText = "వార్తను అప్‌డేట్ చేయి";
-    document.getElementById('formTitle').innerText = "వార్తను సవరించండి";
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-
-window.deleteNews = async (id) => {
-    if (confirm("ఈ వార్తను తీసివేయాలా?")) {
-        await deleteDoc(doc(db, "news", id));
-    }
-};
-
-// ============================================================
-// నోటిఫికేషన్ హెడ్డింగ్ బ్లూ రంగులో: వార్త ఫోటో అలాగే ఉంటుంది, దాని కింద సాదా తెల్ల పట్టీ,
-// ఆ పట్టీ మీద వార్త శీర్షిక తిక్ బ్లూ అక్షరాలతో. (షేడింగ్ లేదు; లోగో ఐకాన్ మారదు)
-// ఫోన్ సిస్టమ్ నోటిఫికేషన్ టైటిల్ రంగు మార్చలేం, అందుకే శీర్షికను ఇమేజ్ లోపలే గీస్తున్నాం.
-// రంగు మార్చాలంటే ఈ ఒక్క లైన్ మార్చండి:
-// ============================================================
+function updateToolbarState() { const sel = window.getSelection(); if (!sel.rangeCount || !editor.contains(sel.anchorNode)) return; let el = sel.anchorNode; if (el.nodeType === 3) el = el.parentElement; if (!el || !editor.contains(el)) return; const cs = getComputedStyle(el); const cur = norm(cs.color); const bold = parseInt(cs.fontWeight, 10) >= 600; swatchEls.forEach(sw => sw.classList.toggle('on', sw.dataset.rgb === cur)); document.getElementById('btnBold').classList.toggle('on', bold); const pv = document.getElementById('pvText'); if (pv) { const isNormal = !cur || cur === norm(hexToRgb(DEFAULT_TEXT_COLOR)); pv.style.color = cur || DEFAULT_TEXT_COLOR; if (isNormal) pv.style.removeProperty('--c'); else pv.style.setProperty('--c', cur); pv.style.fontWeight = bold ? '900' : '400'; } if (Date.now() >= syncLockUntil) { const px = String(Math.round(parseFloat(cs.fontSize))); const sizeSel = document.getElementById('sizeSel'); sizeSel.value = [...sizeSel.options].some(o => o.value === px) ? px : ""; const fam = cs.fontFamily.split(',')[0].replace(/["']/g, '').trim(); const fontSel = document.getElementById('fontSel'); fontSel.value = [...fontSel.options].some(o => o.value === fam) ? fam : ""; } }
+ROYAL_COLORS.forEach(col => { const sw = document.createElement('span'); sw.className = 'swatch'; sw.title = col.n; sw.style.backgroundColor = col.show || col.c; sw.dataset.rgb = norm(hexToRgb(col.c)); sw.addEventListener('click', () => { colorPick.value = col.c; applyColor(col.c); }); swatchEls.push(sw); swatchBox.appendChild(sw); }); swatchEls[0].classList.add('on');
+const PRESETS = { heading: { fontSize: '30px', fontWeight: '800', color: '#0a0a1f' }, sub: { fontSize: '23px', fontWeight: '700', color: '#e0102f' }, para: null };
+function currentBlock() { const sel = window.getSelection(); let node = sel.anchorNode; while (node && node.parentNode !== editor) node = node.parentNode; return node && node.nodeType === 1 ? node : null; }
+toolbar.querySelectorAll('[data-preset]').forEach(btn => { btn.addEventListener('click', () => { restoreSel(); let block = currentBlock(); if (!block) { document.execCommand('formatBlock', false, 'p'); block = currentBlock(); } if (!block) return; block.querySelectorAll('[style]').forEach(el => { el.style.fontSize = ''; el.style.fontWeight = ''; el.style.color = ''; if (!el.getAttribute('style')) el.removeAttribute('style'); }); block.removeAttribute('style'); const p = PRESETS[btn.dataset.preset]; if (p) { block.style.fontSize = p.fontSize; block.style.fontWeight = p.fontWeight; block.style.color = p.color; block.style.lineHeight = '1.4'; } saveSel(); }); });
+editor.addEventListener('beforeinput', (e) => { if (e.inputType !== 'insertParagraph') return; setTimeout(() => { const blk = currentBlock(); if (!blk || blk.textContent.trim() !== '') return; const prev = blk.previousElementSibling; if (prev && (prev.style.fontSize === '30px' || prev.style.fontSize === '23px')) { blk.removeAttribute('style'); blk.innerHTML = '<br>'; const r = document.createRange(); r.setStart(blk, 0); r.collapse(true); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); } }, 0); });
+function getCleanHTML() { const clone = editor.cloneNode(true); clone.querySelectorAll('span').forEach(sp => { if (!sp.textContent.replace(/\u200B/g, '') && !sp.querySelector('br,img')) sp.remove(); }); clone.querySelectorAll('div').forEach(d => { const p = document.createElement('p'); p.innerHTML = d.innerHTML; if (d.getAttribute('style')) p.setAttribute('style', d.getAttribute('style')); d.replaceWith(p); }); const out = document.createElement('div'); let cur = null; Array.from(clone.childNodes).forEach(n => { const isBlock = n.nodeType === 1 && /^(P|H[1-6]|UL|OL|BLOCKQUOTE)$/.test(n.tagName); if (isBlock) { cur = null; out.appendChild(n); } else { if (!cur) { cur = document.createElement('p'); out.appendChild(cur); } cur.appendChild(n); } }); while (out.lastChild && out.lastChild.nodeType === 1 && !out.lastChild.textContent.replace(/\u200B/g, '').trim() && !out.lastChild.querySelector('img')) { out.removeChild(out.lastChild); } return out.innerHTML.replace(/\u200B/g, ''); }
+function loadIntoEditor(desc) { desc = desc || ''; if (!/<(p|div|br|h[1-6])[\s>\/]/i.test(desc)) { desc = desc.split(/\n+/).filter(l => l.trim()).map(l => '<p>' + l + '</p>').join(''); } editor.innerHTML = desc || '<p><br></p>'; editor.querySelectorAll('b, strong').forEach(b => { const s = document.createElement('span'); s.style.fontWeight = 'bold'; s.style.color = '#1b2ee6'; s.innerHTML = b.innerHTML; b.replaceWith(s); }); annotateColors(); }
+function makeIcon(cls, title, handler) { const i = document.createElement('i'); i.className = cls; if (title) i.title = title; i.addEventListener('click', handler); return i; }
+onSnapshot(query(collection(db, "news"), orderBy("timestamp", "desc")), (snapshot) => { const container = document.getElementById('newsList'); container.innerHTML = ""; snapshot.forEach(newsDoc => { const data = newsDoc.data(); const id = newsDoc.id; newsCache[id] = data; const item = document.createElement('div'); item.className = "news-item"; const info = document.createElement('div'); info.className = "news-info"; const badge = document.createElement('span'); badge.className = "cat-badge"; badge.textContent = data.category || "తాజా వార్తలు"; const titleEl = document.createElement('span'); titleEl.className = "item-title"; titleEl.textContent = data.title || ""; const stats = document.createElement('div'); stats.className = "news-stats"; stats.innerHTML = `<span><i class="fas fa-eye"></i> ${Number(data.views) || 0}</span><span><i class="fas fa-heart"></i> ${Number(data.likes) || 0}</span>`; info.appendChild(badge); info.appendChild(titleEl); info.appendChild(stats); const actions = document.createElement('div'); actions.className = "item-actions"; actions.appendChild(makeIcon("fab fa-whatsapp wa-icon", "", () => window.shareWA(id))); actions.appendChild(makeIcon("fas fa-copy copy-icon", "లింక్ కాపీ చేయి", () => window.copyLink(id, 'id'))); actions.appendChild(makeIcon("fas fa-edit edit-icon", "", () => window.editNews(id))); actions.appendChild(makeIcon("fas fa-trash-alt del-icon", "", () => window.deleteNews(id))); item.appendChild(info); item.appendChild(actions); container.appendChild(item); }); });
+onSnapshot(query(collection(db, "jokes"), orderBy("timestamp", "desc")), (snapshot) => { const container = document.getElementById('jokesList'); if (!container) return; container.innerHTML = ""; snapshot.forEach(jokeDoc => { const data = jokeDoc.data(); const cleanTitle = (data.title || "జోక్").replace(/'/g, ""); const item = document.createElement('div'); item.className = "news-item"; item.style.borderLeftColor = "#ff7700"; item.innerHTML = `<div class="news-info"><span class="item-title">${cleanTitle}</span></div><div class="item-actions"><i class="fab fa-whatsapp wa-icon" onclick="shareJokeWA('${jokeDoc.id}', '${cleanTitle}')"></i><i class="fas fa-copy copy-icon" onclick="copyLink('${jokeDoc.id}', 'jid')" title="లింక్ కాపీ చేయి"></i><i class="fas fa-trash-alt del-icon" onclick="deleteJoke('${jokeDoc.id}')"></i></div>`; container.appendChild(item); }); });
+window.shareJokeWA = (id, title) => { const liveLink = `https://vallibabu15.github.io/news_bytes/?jid=${id}`; const text = encodeURIComponent(`NB | *${title}*\n\n${liveLink}`); window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank'); };
+window.deleteJoke = async (id) => { if (confirm("ఈ జోక్‌ని తీసివేయాలా?")) { await deleteDoc(doc(db, "jokes", id)); } };
+document.getElementById('jokePostBtn').addEventListener('click', async () => { const jokeFile = document.getElementById('jokeMedia').files[0]; const title = document.getElementById('jokeTitle').value.trim(); const btn = document.getElementById('jokePostBtn'); const status = document.getElementById('jokeStatus'); if (!jokeFile) { alert("ఫోటో ఎంచుకోండి!"); return; } btn.disabled = true; status.style.display = "block"; status.style.color = "blue"; status.innerText = "ఫోటో అప్‌లోడ్ అవుతోంది..."; try { const formData = new FormData(); formData.append("file", await compressImage(jokeFile)); const res = await fetch(R2_UPLOAD_ENDPOINT, { method: "POST", body: formData }); const cloudData = await res.json(); if (!res.ok || !cloudData.secure_url) throw new Error("ఫోటో అప్‌లోడ్ విఫలమైంది!"); await addDoc(collection(db, "jokes"), { title: title || "", mediaUrl: cloudData.secure_url, mediaType: "image", views: 0, createdAtMillis: Date.now(), timestamp: serverTimestamp() }); document.getElementById('jokeTitle').value = ""; document.getElementById('jokeMedia').value = ""; document.getElementById('jokeFileName').innerText = "క్లిక్ చేసి ఫోటో ఎంచుకోండి"; status.style.color = "green"; status.innerText = "జోక్ పోస్ట్ అయింది! 🏆"; } catch (e) { status.style.color = "red"; status.innerText = e.message || "Error! మళ్ళీ ప్రయత్నించండి."; } finally { btn.disabled = false; setTimeout(() => { status.style.display = "none"; }, 4000); } });
+window.copyLink = (id, param) => { const link = `https://vallibabu15.github.io/news_bytes/?${param}=${id}`; navigator.clipboard.writeText(link).then(() => { const t = document.createElement('div'); t.innerText = "లింక్ కాపీ అయ్యింది ✓"; t.style.cssText = "position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:rgba(0,0,0,0.85); color:#fff; padding:9px 20px; border-radius:20px; font-size:13px; z-index:9999;"; document.body.appendChild(t); setTimeout(() => t.remove(), 2000); }); };
+window.shareWA = (id) => { const title = (newsCache[id] && newsCache[id].title) || ""; const liveLink = `https://vallibabu15.github.io/news_bytes/?id=${id}`; const text = encodeURIComponent(`NB | *${title}*\n\nవార్త ఇక్కడ చూడండి:\n${liveLink}`); window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank'); };
+window.editNews = (id) => { const data = newsCache[id]; if (!data) return; editID = id; document.getElementById('newsTitle').value = data.title || ""; loadIntoEditor(data.desc); document.getElementById('newsSummary').value = data.summary || ""; document.getElementById('newsTicker').value = data.ticker || ""; document.getElementById('newsCategory').value = data.category || "తాజా వార్తలు"; if (data.mediaType === 'youtube' && data.mediaUrl) { document.getElementById('newsYtUrl').value = data.mediaUrl; document.getElementById('fileName').innerText = "యూట్యూబ్ వీడియో లింక్ జోడించబడింది"; } document.getElementById('postBtn').innerText = "వార్తను అప్‌డేట్ చేయి"; document.getElementById('formTitle').innerText = "వార్తను సవరించండి"; window.scrollTo({ top: 0, behavior: 'smooth' }); };
+window.deleteNews = async (id) => { if (confirm("ఈ వార్తను తీసివేయాలా?")) { await deleteDoc(doc(db, "news", id)); } };
 const BANNER_BLUE = "#1b2ee6";
-function mixHex(hex, other, t) {
-    const a = parseInt(hex.slice(1), 16), b = parseInt(other.slice(1), 16);
-    const m = (x, y) => Math.round(x + (y - x) * t);
-    const r = m((a >> 16) & 255, (b >> 16) & 255), g = m((a >> 8) & 255, (b >> 8) & 255), bl = m(a & 255, b & 255);
-    return "#" + [r, g, bl].map(v => v.toString(16).padStart(2, "0")).join("");
-}
-
-function loadVisual(source) {
-    return new Promise((resolve, reject) => {
-        if (source.file && source.file.type.startsWith('video')) {
-            const v = document.createElement('video');
-            v.muted = true; v.playsInline = true; v.preload = 'auto';
-            const u = URL.createObjectURL(source.file);
-            v.src = u;
-            v.onloadeddata = () => { v.currentTime = Math.min(1, (v.duration || 1) / 2); };
-            v.onseeked = () => resolve({ el: v, w: v.videoWidth, h: v.videoHeight, revoke: () => URL.revokeObjectURL(u) });
-            v.onerror = () => reject(new Error("video frame load failed"));
-        } else {
-            const img = new Image();
-            let u = null;
-            if (source.file) { u = URL.createObjectURL(source.file); img.src = u; }
-            else { img.crossOrigin = "anonymous"; img.src = source.url; }
-            img.onload = () => resolve({ el: img, w: img.naturalWidth, h: img.naturalHeight, revoke: () => { if (u) URL.revokeObjectURL(u); } });
-            img.onerror = () => reject(new Error("image load failed"));
-        }
-    });
-}
-
-function wrapLines(ctx, text, maxWidth) {
-    const words = text.split(" ");
-    const lines = [];
-    let line = "";
-    words.forEach(w => {
-        const test = line ? line + " " + w : w;
-        if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; }
-        else line = test;
-    });
-    if (line) lines.push(line);
-    return lines;
-}
-
-async function generateNotifBanner(source, titleText) {
-    try { await document.fonts.load('900 56px "Noto Sans Telugu"'); } catch (e) {}
-    const vis = await loadVisual(source);
-    try {
-        const W = 1200, H = 600, barH = 175;
-        const canvas = document.createElement("canvas");
-        canvas.width = W; canvas.height = H;
-        const ctx = canvas.getContext("2d");
-
-        // వార్త ఫోటో (మొత్తం బ్యానర్ నిండుగా)
-        const scale = Math.max(W / vis.w, H / vis.h);
-        const dw = vis.w * scale, dh = vis.h * scale;
-        ctx.drawImage(vis.el, (W - dw) / 2, (H - dh) / 2, dw, dh);
-
-        // కింద సాదా తెల్ల పట్టీ (గ్రేడియంట్/షేడ్ లేదు)
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, H - barH, W, barH);
-
-        // శీర్షిక: తిక్ బ్లూ అక్షరాలు, 2 లైన్ల వరకు
-        const maxW = W - 70;
-        let lines = [], size = 60;
-        for (const sz of [60, 54, 48, 42, 36]) {
-            size = sz;
-            ctx.font = `900 ${sz}px "Noto Sans Telugu", Arial, sans-serif`;
-            lines = wrapLines(ctx, titleText, maxW);
-            if (lines.length <= 2) break;
-        }
-        if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] += "..."; }
-
-        ctx.fillStyle = BANNER_BLUE;
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-        const lh = size * 1.3;
-        const startY = (H - barH) + barH / 2 - ((lines.length - 1) * lh) / 2;
-        const gTop = startY - size * 0.75, gBot = startY + (lines.length - 1) * lh + size * 0.75;
-        const grad = ctx.createLinearGradient(0, gTop, 0, gBot);
-        grad.addColorStop(0, mixHex(BANNER_BLUE, "#ffffff", 0.42));
-        grad.addColorStop(0.45, BANNER_BLUE);
-        grad.addColorStop(1, mixHex(BANNER_BLUE, "#000000", 0.3));
-        ctx.fillStyle = grad;
-        lines.forEach((l, i) => ctx.fillText(l, W / 2, startY + i * lh));
-
-        return await new Promise((resolve, reject) => {
-            canvas.toBlob(b => b ? resolve(b) : reject(new Error("Canvas blob failed")), "image/jpeg", 0.92);
-        });
-    } finally {
-        vis.revoke();
-    }
-}
-
-// Alert: single call to our own Worker (server-side OneSignal call).
-async function sendAlert(payload) {
-    try {
-        const res = await fetch(NOTIFY_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json; charset=utf-8" },
-            body: JSON.stringify(payload)
-        });
-        const result = await res.json();
-        alert("OneSignal Result: " + JSON.stringify(result));
-        return result;
-    } catch (e) {
-        alert("Worker Fetch Error: " + e.message);
-        return null;
-    }
-}
-
+function mixHex(hex, other, t) { const a = parseInt(hex.slice(1), 16), b = parseInt(other.slice(1), 16); const m = (x, y) => Math.round(x + (y - x) * t); const r = m((a >> 16) & 255, (b >> 16) & 255), g = m((a >> 8) & 255, (b >> 8) & 255), bl = m(a & 255, b & 255); return "#" + [r, g, bl].map(v => v.toString(16).padStart(2, "0")).join(""); }
+function loadVisual(source) { return new Promise((resolve, reject) => { if (source.file && source.file.type.startsWith('video')) { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; const u = URL.createObjectURL(source.file); v.src = u; v.onloadeddata = () => { v.currentTime = Math.min(1, (v.duration || 1) / 2); }; v.onseeked = () => resolve({ el: v, w: v.videoWidth, h: v.videoHeight, revoke: () => URL.revokeObjectURL(u) }); v.onerror = () => reject(new Error("video frame load failed")); } else { const img = new Image(); let u = null; if (source.file) { u = URL.createObjectURL(source.file); img.src = u; } else { img.crossOrigin = "anonymous"; img.src = source.url; } img.onload = () => resolve({ el: img, w: img.naturalWidth, h: img.naturalHeight, revoke: () => { if (u) URL.revokeObjectURL(u); } }); img.onerror = () => reject(new Error("image load failed")); } }); }
+function wrapLines(ctx, text, maxWidth) { const words = text.split(" "); const lines = []; let line = ""; words.forEach(w => { const test = line ? line + " " + w : w; if (ctx.measureText(test).width > maxWidth && line) { lines.push(line); line = w; } else line = test; }); if (line) lines.push(line); return lines; }
+async function generateNotifBanner(source, titleText) { try { await document.fonts.load('900 56px "Noto Sans Telugu"'); } catch (e) {} const vis = await loadVisual(source); try { const W = 1200, H = 600, barH = 175; const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H; const ctx = canvas.getContext("2d"); const scale = Math.max(W / vis.w, H / vis.h); const dw = vis.w * scale, dh = vis.h * scale; ctx.drawImage(vis.el, (W - dw) / 2, (H - dh) / 2, dw, dh); ctx.fillStyle = "#ffffff"; ctx.fillRect(0, H - barH, W, barH); const maxW = W - 70; let lines = [], size = 60; for (const sz of [60, 54, 48, 42, 36]) { size = sz; ctx.font = `900 ${sz}px "Noto Sans Telugu", Arial, sans-serif`; lines = wrapLines(ctx, titleText, maxW); if (lines.length <= 2) break; } if (lines.length > 2) { lines = lines.slice(0, 2); lines[1] += "..."; } ctx.fillStyle = BANNER_BLUE; ctx.textAlign = "center"; ctx.textBaseline = "middle"; const lh = size * 1.3; const startY = (H - barH) + barH / 2 - ((lines.length - 1) * lh) / 2; const gTop = startY - size * 0.75, gBot = startY + (lines.length - 1) * lh + size * 0.75; const grad = ctx.createLinearGradient(0, gTop, 0, gBot); grad.addColorStop(0, mixHex(BANNER_BLUE, "#ffffff", 0.42)); grad.addColorStop(0.45, BANNER_BLUE); grad.addColorStop(1, mixHex(BANNER_BLUE, "#000000", 0.3)); ctx.fillStyle = grad; lines.forEach((l, i) => ctx.fillText(l, W / 2, startY + i * lh)); return await new Promise((resolve, reject) => { canvas.toBlob(b => b ? resolve(b) : reject(new Error("Canvas blob failed")), "image/jpeg", 0.92); }); } finally { vis.revoke(); } }
+async function sendAlert(payload) { try { const res = await fetch(NOTIFY_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify(payload) }); const result = await res.json(); alert("OneSignal Result: " + JSON.stringify(result)); return result; } catch (e) { alert("Worker Fetch Error: " + e.message); return null; } }
 document.getElementById('postBtn').addEventListener('click', async () => {
-    const mediaFile = document.getElementById('newsMedia').files[0];
-    const ytUrlInput = document.getElementById('newsYtUrl').value.trim();
-    const category = document.getElementById('newsCategory').value;
-    const title = document.getElementById('newsTitle').value.trim();
-    const summary = document.getElementById('newsSummary').value.trim();
-    const ticker = document.getElementById('newsTicker').value.trim();
-    const descText = editor.innerText.replace(/\u200B/g, '').trim();
-    const desc = getCleanHTML();
-    const btn = document.getElementById('postBtn');
-    const status = document.getElementById('status');
-
-    if (!title || !descText) {
-        alert("టైటిల్ మరియు వివరాలు రాయండి!");
-        return;
-    }
-
-    btn.disabled = true;
-    status.style.display = "block";
-    status.style.color = "blue";
-    status.innerText = "ప్రాసెస్ అవుతోంది...";
-
+    const mediaFile = document.getElementById('newsMedia').files[0]; const ytUrlInput = document.getElementById('newsYtUrl').value.trim(); const category = document.getElementById('newsCategory').value; const title = document.getElementById('newsTitle').value.trim(); const summary = document.getElementById('newsSummary').value.trim(); const ticker = document.getElementById('newsTicker').value.trim(); const descText = editor.innerText.replace(/\u200B/g, '').trim(); const desc = getCleanHTML(); const btn = document.getElementById('postBtn'); const status = document.getElementById('status');
+    if (!title || !descText) { alert("టైటిల్ మరియు వివరాలు రాయండి!"); return; }
+    btn.disabled = true; status.style.display = "block"; status.style.color = "blue"; status.innerText = "ప్రాసెస్ అవుతోంది...";
     try {
-        let mediaUrl = "";
-        let mediaType = "image";
-        let bannerImg = "";
-
+        let mediaUrl = ""; let mediaType = "image"; let bannerImg = "";
         const ytId = extractYouTubeId(ytUrlInput);
-        if (ytId) {
-            mediaUrl = `https://www.youtube.com/embed/${ytId}`;
-            mediaType = "youtube";
-            bannerImg = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`;
-        } else if (mediaFile) {
-            const isVideo = mediaFile.type.includes('video');
-            status.innerText = isVideo ? "వీడియో అప్‌లోడ్ అవుతోంది..." : "ఫోటో అప్‌లోడ్ అవుతోంది...";
-
-            const formData = new FormData();
-            formData.append("file", isVideo ? mediaFile : await compressImage(mediaFile));
-
-            const res = await fetch(R2_UPLOAD_ENDPOINT, { method: "POST", body: formData });
-            const cloudData = await res.json();
-            if (!res.ok || !cloudData.secure_url) throw new Error("మీడియా అప్‌లోడ్ విఫలమైంది!");
-            mediaUrl = cloudData.secure_url;
-            mediaType = isVideo ? 'video' : 'image';
-            bannerImg = isVideo ? mediaUrl.replace(/\.[^/.]+$/, ".jpg") : mediaUrl;
-        }
-
-        if (editID) {
-            const updateData = { title, desc, summary, category, ticker };
-            if (mediaUrl) {
-                updateData.mediaUrl = mediaUrl;
-                updateData.mediaType = mediaType;
-            }
-            await updateDoc(doc(db, "news", editID), updateData);
-            status.style.color = "green";
-            status.innerText = "వార్త అప్‌డేట్ అయింది! 🏆";
-        } else {
-            if (!mediaUrl) {
-                alert("ఫోటో ఎంచుకోండి లేదా యూట్యూబ్ లింక్ ఇవ్వండి!");
-                btn.disabled = false;
-                status.style.display = "none";
-                return;
-            }
-
-            const newsRef = await addDoc(collection(db, "news"), {
-                title, desc, summary, category, ticker, mediaUrl, mediaType,
-                views: 0,
-                likes: 0,
-                createdAtMillis: Date.now(),
-                timestamp: serverTimestamp()
-            });
-
+        if (ytId) { mediaUrl = `https://www.youtube.com/embed/${ytId}`; mediaType = "youtube"; bannerImg = `https://img.youtube.com/vi/${ytId}/hqdefault.jpg`; }
+        else if (mediaFile) { const isVideo = mediaFile.type.includes('video'); status.innerText = isVideo ? "వీడియో అప్‌లోడ్ అవుతోంది..." : "ఫోటో అప్‌లోడ్ అవుతోంది..."; const formData = new FormData(); formData.append("file", isVideo ? mediaFile : await compressImage(mediaFile)); const res = await fetch(R2_UPLOAD_ENDPOINT, { method: "POST", body: formData }); const cloudData = await res.json(); if (!res.ok || !cloudData.secure_url) throw new Error("మీడియా అప్‌లోడ్ విఫలమైంది!"); mediaUrl = cloudData.secure_url; mediaType = isVideo ? 'video' : 'image'; bannerImg = isVideo ? mediaUrl.replace(/\.[^/.]+$/, ".jpg") : mediaUrl; }
+        if (editID) { const updateData = { title, desc, summary, category, ticker }; if (mediaUrl) { updateData.mediaUrl = mediaUrl; updateData.mediaType = mediaType; } await updateDoc(doc(db, "news", editID), updateData); status.style.color = "green"; status.innerText = "వార్త అప్‌డేట్ అయింది! 🏆"; }
+        else {
+            if (!mediaUrl) { alert("ఫోటో ఎంచుకోండి లేదా యూట్యూబ్ లింక్ ఇవ్వండి!"); btn.disabled = false; status.style.display = "none"; return; }
+            const newsRef = await addDoc(collection(db, "news"), { title, desc, summary, category, ticker, mediaUrl, mediaType, views: 0, likes: 0, createdAtMillis: Date.now(), timestamp: serverTimestamp() });
             const skipAlert = document.getElementById('noNotify').checked;
-            if (skipAlert) {
-                status.style.color = "green";
-                status.innerText = "వార్త పోస్ట్ అయింది (నోటిఫికేషన్ పంపలేదు) ✓";
-            } else {
-            const alertPayload = {
-                headings: { "en": `NB | [${category}] ${title}` },
-                contents: { "en": summary || title },
-                url: `https://vallibabu15.github.io/news_bytes/?id=${newsRef.id}`,
-                chrome_web_icon: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh2mta9Iy8-4mBSEIR9zBP3rQegrCAOnmCWv8AIs8Y1a9MYgBWIzg7IcajCAH_wmEXmfsyglaEELRXheyQFqlm-PHMmDpppi-aDuNEgCYEK5Dc_kSmjoFgoIyUpD44Ke26C3LzVrt00pD9VC00P5I7wgf8jssacWWdE3xbu609hb5qpOGh3NlKjyCPyn7yg/s1844/106383.png"
-            };
-            // బ్లూ బ్యానర్ తయారీ; విఫలమైతే పాత పద్ధతిలో వార్త ఫోటోనే వెళ్తుంది
-            let notifBanner = bannerImg;
-            const blueHeadingOn = document.getElementById('blueHeading').checked;
-            if (blueHeadingOn) try {
-                status.innerText = "నోటిఫికేషన్ బ్యానర్ (బ్లూ హెడ్డింగ్) తయారవుతోంది...";
-                const bannerSource = (mediaType !== "youtube" && mediaFile) ? { file: mediaFile } : { url: bannerImg };
-                const bannerBlob = await generateNotifBanner(bannerSource, title);
-                const bFd = new FormData();
-                bFd.append("file", bannerBlob, "notif-banner.jpg");
-                const bRes = await fetch(R2_UPLOAD_ENDPOINT, { method: "POST", body: bFd });
-                const bData = await bRes.json();
-                if (bRes.ok && bData.secure_url) notifBanner = bData.secure_url;
-                else console.warn("Banner upload failed, using news photo", bData);
-            } catch (bannerErr) {
-                console.warn("Blue banner failed, using news photo:", bannerErr);
-            }
-            if (notifBanner) {
-                alertPayload.big_picture = notifBanner;
-                alertPayload.chrome_web_image = notifBanner;
-            }
-
-            status.innerText = "ఫాలోయర్స్‌కి అలెర్ట్ పంపుతోంది...";
-            const notifResult = await sendAlert(alertPayload);
-            const count = (notifResult && notifResult.recipients !== undefined) ? notifResult.recipients : null;
-            status.style.color = "green";
-            if (count && count > 0) {
-                status.innerText = `వార్త పోస్ట్ అయింది & ${count} మంది ఫోన్లకు అలెర్ట్ చేరింది! 🏆`;
-            } else if (notifResult) {
-                status.innerText = `వార్త పోస్ట్ అయింది & నోటిఫికేషన్ పంపబడింది! 🏆`;
-            } else {
-                status.style.color = "#cc8800";
-                status.innerText = `వార్త పోస్ట్ అయింది, కానీ అలెర్ట్ పంపడంలో సమస్య వచ్చింది. Worker సెటప్ చెక్ చేయండి.`;
-            }
+            if (skipAlert) { status.style.color = "green"; status.innerText = "వార్త పోస్ట్ అయింది (నోటిఫికేషన్ పంపలేదు) ✓"; }
+            else {
+            const alertPayload = { headings: { "en": `NB | [${category}] ${title}` }, contents: { "en": summary || title }, url: `https://vallibabu15.github.io/news_bytes/?id=${newsRef.id}`, chrome_web_icon: "https://vallibabu15.github.io/news_bytes/IMG-20261217-WA8839.jpg" };
+            let notifBanner = bannerImg; const blueHeadingOn = document.getElementById('blueHeading').checked;
+            if (blueHeadingOn) try { status.innerText = "నోటిఫికేషన్ బ్యానర్ (బ్లూ హెడ్డింగ్) తయారవుతోంది..."; const bannerSource = (mediaType !== "youtube" && mediaFile) ? { file: mediaFile } : { url: bannerImg }; const bannerBlob = await generateNotifBanner(bannerSource, title); const bFd = new FormData(); bFd.append("file", bannerBlob, "notif-banner.jpg"); const bRes = await fetch(R2_UPLOAD_ENDPOINT, { method: "POST", body: bFd }); const bData = await bRes.json(); if (bRes.ok && bData.secure_url) notifBanner = bData.secure_url; else console.warn("Banner upload failed, using news photo", bData); } catch (bannerErr) { console.warn("Blue banner failed, using news photo:", bannerErr); }
+            if (notifBanner) { alertPayload.big_picture = notifBanner; alertPayload.chrome_web_image = notifBanner; }
+            status.innerText = "ఫాలోయర్స్‌కి అలెర్ట్ పంపుతోంది..."; const notifResult = await sendAlert(alertPayload); const count = (notifResult && notifResult.recipients !== undefined) ? notifResult.recipients : null; status.style.color = "green"; if (count && count > 0) { status.innerText = `వార్త పోస్ట్ అయింది & ${count} మంది ఫోన్లకు అలెర్ట్ చేరింది! 🏆`; } else if (notifResult) { status.innerText = `వార్త పోస్ట్ అయింది & నోటిఫికేషన్ పంపబడింది! 🏆`; } else { status.style.color = "#cc8800"; status.innerText = `వార్త పోస్ట్ అయింది, కానీ అలెర్ట్ పంపడంలో సమస్య వచ్చింది. Worker సెటప్ చెక్ చేయండి.`; }
             }
         }
-
-        document.getElementById('newsTitle').value = "";
-        editor.innerHTML = "<p><br></p>";
-        document.getElementById('newsSummary').value = "";
-        document.getElementById('newsTicker').value = "";
-        document.getElementById('newsMedia').value = "";
-        document.getElementById('newsYtUrl').value = "";
-        document.getElementById('fileName').innerText = "ఫైల్ ఎంచుకోండి (ఫోటో / వీడియో)";
-        document.getElementById('postBtn').innerText = "పబ్లిష్ & అలెర్ట్ పంపు";
-        document.getElementById('formTitle').innerText = "కొత్త వార్త పోస్ట్ చేయండి";
-        editID = null;
-        document.getElementById('noNotify').checked = false;
-        loadSubscribers();
-
-    } catch (e) {
-        status.style.color = "red";
-        status.innerText = e.message || "Error! మళ్ళీ ప్రయత్నించండి.";
-    } finally {
-        btn.disabled = false;
-        setTimeout(() => { status.style.display = "none"; }, 6000);
-    }
+        document.getElementById('newsTitle').value = ""; editor.innerHTML = "<p><br></p>"; document.getElementById('newsSummary').value = ""; document.getElementById('newsTicker').value = ""; document.getElementById('newsMedia').value = ""; document.getElementById('newsYtUrl').value = ""; document.getElementById('fileName').innerText = "ఫైల్ ఎంచుకోండి (ఫోటో / వీడియో)"; document.getElementById('postBtn').innerText = "పబ్లిష్ & అలెర్ట్ పంపు"; document.getElementById('formTitle').innerText = "కొత్త వార్త పోస్ట్ చేయండి"; editID = null; document.getElementById('noNotify').checked = false; loadSubscribers();
+    } catch (e) { status.style.color = "red"; status.innerText = e.message || "Error! మళ్ళీ ప్రయత్నించండి."; } finally { btn.disabled = false; setTimeout(() => { status.style.display = "none"; }, 6000); }
 });
-
-const blueChk = document.getElementById('blueHeading');
-blueChk.checked = localStorage.getItem('nb_blue_heading') === '1';
-blueChk.addEventListener('change', () => localStorage.setItem('nb_blue_heading', blueChk.checked ? '1' : '0'));
-
+const blueChk = document.getElementById('blueHeading'); blueChk.checked = localStorage.getItem('nb_blue_heading') === '1'; blueChk.addEventListener('change', () => localStorage.setItem('nb_blue_heading', blueChk.checked ? '1' : '0'));
 let currentAdImageUrl = "";
-
-async function loadAdSettings() {
-    try {
-        const snap = await getDoc(doc(db, "config", "ad"));
-        if (snap.exists()) {
-            const ad = snap.data();
-            currentAdImageUrl = ad.imageUrl || "";
-            document.getElementById('adPreview').src = currentAdImageUrl;
-            document.getElementById('adLinkUrl').value = ad.linkUrl || "";
-            document.getElementById('adEveryN').value = ad.everyNSwipes || 4;
-            document.getElementById('adEnabled').checked = !!ad.enabled;
-        }
-    } catch (e) {}
-}
+async function loadAdSettings() { try { const snap = await getDoc(doc(db, "config", "ad")); if (snap.exists()) { const ad = snap.data(); currentAdImageUrl = ad.imageUrl || ""; document.getElementById('adPreview').src = currentAdImageUrl; document.getElementById('adLinkUrl').value = ad.linkUrl || ""; document.getElementById('adEveryN').value = ad.everyNSwipes || 4; document.getElementById('adEnabled').checked = !!ad.enabled; } } catch (e) {} }
 loadAdSettings();
-
-document.getElementById('adSaveBtn').addEventListener('click', async () => {
-    const adFile = document.getElementById('adMedia').files[0];
-    const linkUrl = document.getElementById('adLinkUrl').value.trim();
-    const everyN = parseInt(document.getElementById('adEveryN').value) || 4;
-    const enabled = document.getElementById('adEnabled').checked;
-    const btn = document.getElementById('adSaveBtn');
-    const status = document.getElementById('adStatus');
-
-    btn.disabled = true;
-    status.style.display = "block";
-    status.style.color = "blue";
-    status.innerText = "సేవ్ అవుతోంది...";
-
-    try {
-        let imageUrl = currentAdImageUrl;
-
-        if (adFile) {
-            status.innerText = "యాడ్ ఫోటో అప్‌లోడ్ అవుతోంది...";
-            const formData = new FormData();
-            formData.append("file", await compressImage(adFile));
-
-            const res = await fetch(R2_UPLOAD_ENDPOINT, { method: "POST", body: formData });
-            const cloudData = await res.json();
-            if (!res.ok || !cloudData.secure_url) throw new Error("యాడ్ ఫోటో అప్‌లోడ్ విఫలమైంది!");
-            imageUrl = cloudData.secure_url;
-        }
-
-        if (enabled && !imageUrl) {
-            alert("యాడ్ ఆన్ చేయాలంటే ఫోటో తప్పనిసరి!");
-            btn.disabled = false;
-            status.style.display = "none";
-            return;
-        }
-
-        await setDoc(doc(db, "config", "ad"), { enabled, imageUrl, linkUrl, everyNSwipes: everyN }, { merge: true });
-
-        currentAdImageUrl = imageUrl;
-        document.getElementById('adPreview').src = imageUrl;
-        document.getElementById('adMedia').value = "";
-        document.getElementById('adFileName').innerText = "క్లిక్ చేసి యాడ్ ఫోటో ఎంచుకోండి";
-
-        status.style.color = "green";
-        status.innerText = "యాడ్ సేవ్ అయింది! 🏆";
-    } catch (e) {
-        status.style.color = "red";
-        status.innerText = e.message || "Error! మళ్ళీ ప్రయత్నించండి.";
-    } finally {
-        btn.disabled = false;
-        setTimeout(() => { status.style.display = "none"; }, 5000);
-    }
-});
+document.getElementById('adSaveBtn').addEventListener('click', async () => { const adFile = document.getElementById('adMedia').files[0]; const linkUrl = document.getElementById('adLinkUrl').value.trim(); const everyN = parseInt(document.getElementById('adEveryN').value) || 4; const enabled = document.getElementById('adEnabled').checked; const btn = document.getElementById('adSaveBtn'); const status = document.getElementById('adStatus'); btn.disabled = true; status.style.display = "block"; status.style.color = "blue"; status.innerText = "సేవ్ అవుతోంది..."; try { let imageUrl = currentAdImageUrl; if (adFile) { status.innerText = "యాడ్ ఫోటో అప్‌లోడ్ అవుతోంది..."; const formData = new FormData(); formData.append("file", await compressImage(adFile)); const res = await fetch(R2_UPLOAD_ENDPOINT, { method: "POST", body: formData }); const cloudData = await res.json(); if (!res.ok || !cloudData.secure_url) throw new Error("యాడ్ ఫోటో అప్‌లోడ్ విఫలమైంది!"); imageUrl = cloudData.secure_url; } if (enabled && !imageUrl) { alert("యాడ్ ఆన్ చేయాలంటే ఫోటో తప్పనిసరి!"); btn.disabled = false; status.style.display = "none"; return; } await setDoc(doc(db, "config", "ad"), { enabled, imageUrl, linkUrl, everyNSwipes: everyN }, { merge: true }); currentAdImageUrl = imageUrl; document.getElementById('adPreview').src = imageUrl; document.getElementById('adMedia').value = ""; document.getElementById('adFileName').innerText = "క్లిక్ చేసి యాడ్ ఫోటో ఎంచుకోండి"; status.style.color = "green"; status.innerText = "యాడ్ సేవ్ అయింది! 🏆"; } catch (e) { status.style.color = "red"; status.innerText = e.message || "Error! మళ్ళీ ప్రయత్నించండి."; } finally { btn.disabled = false; setTimeout(() => { status.style.display = "none"; }, 5000); } });
 </script>
 </body>
 </html>
